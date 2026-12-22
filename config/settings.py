@@ -25,11 +25,15 @@ load_dotenv(BASE_DIR / '.env')
 
 SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-fallback-change-in-env')
 
+IS_VERCEL = bool(os.environ.get('VERCEL') or os.environ.get('VERCEL_ENV'))
+
 DEBUG = os.environ.get('DEBUG', 'False').lower() in ('true', '1', 'yes')
 
 ALLOWED_HOSTS = [
     h.strip() for h in os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if h.strip()
 ]
+if IS_VERCEL and '.vercel.app' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('.vercel.app')
 
 
 # Application definition
@@ -54,6 +58,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -90,7 +95,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': Path('/tmp/db.sqlite3') if IS_VERCEL else BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -131,7 +136,9 @@ USE_TZ = True
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
-STATIC_ROOT = BASE_DIR / 'staticfiles'
+if (BASE_DIR / 'staticfiles').exists():
+    STATIC_ROOT = BASE_DIR / 'staticfiles'
+WHITENOISE_USE_FINDERS = True
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -184,10 +191,12 @@ CSRF_TRUSTED_ORIGINS = [
     ).split(',')
     if o.strip()
 ]
+if IS_VERCEL and 'https://*.vercel.app' not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append('https://*.vercel.app')
 
 # Production HTTPS enforcement (automatically enabled when DEBUG=False)
 if not DEBUG:
-    SECURE_SSL_REDIRECT = os.environ.get('SECURE_SSL_REDIRECT', 'True').lower() in ('true', '1', 'yes')
+    SECURE_SSL_REDIRECT = False if IS_VERCEL else os.environ.get('SECURE_SSL_REDIRECT', 'True').lower() in ('true', '1', 'yes')
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
@@ -195,9 +204,26 @@ if not DEBUG:
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
     SECURE_HSTS_PRELOAD = True
 
-# Security Event Logging
-LOGS_DIR = BASE_DIR / 'logs'
-LOGS_DIR.mkdir(exist_ok=True)
+# Security Event Logging (console-only on read-only serverless filesystems like Vercel)
+LOGGING_HANDLERS = {
+    'console': {
+        'level': 'WARNING',
+        'class': 'logging.StreamHandler',
+        'formatter': 'security',
+    },
+}
+ACTIVE_SECURITY_HANDLERS = ['console']
+
+if not IS_VERCEL:
+    LOGS_DIR = BASE_DIR / 'logs'
+    LOGS_DIR.mkdir(exist_ok=True)
+    LOGGING_HANDLERS['security_file'] = {
+        'level': 'WARNING',
+        'class': 'logging.FileHandler',
+        'filename': LOGS_DIR / 'security.log',
+        'formatter': 'security',
+    }
+    ACTIVE_SECURITY_HANDLERS.append('security_file')
 
 LOGGING = {
     'version': 1,
@@ -208,27 +234,15 @@ LOGGING = {
             'style': '{',
         },
     },
-    'handlers': {
-        'security_file': {
-            'level': 'WARNING',
-            'class': 'logging.FileHandler',
-            'filename': LOGS_DIR / 'security.log',
-            'formatter': 'security',
-        },
-        'console': {
-            'level': 'WARNING',
-            'class': 'logging.StreamHandler',
-            'formatter': 'security',
-        },
-    },
+    'handlers': LOGGING_HANDLERS,
     'loggers': {
         'django.security': {
-            'handlers': ['security_file', 'console'],
+            'handlers': ACTIVE_SECURITY_HANDLERS,
             'level': 'WARNING',
             'propagate': False,
         },
         'heritage.security': {
-            'handlers': ['security_file', 'console'],
+            'handlers': ACTIVE_SECURITY_HANDLERS,
             'level': 'WARNING',
             'propagate': False,
         },
