@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Access Denied (403) — Maharashtra Heritage Explorer{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container py-5 text-center">
+    <i class="fa-solid fa-shield-halved fa-3x text-saffron mb-3"></i>
+    <h1 class="font-editorial mb-2">403 &mdash; Access Denied</h1>
+    <p class="text-muted-editorial mb-4">You do not have permission to access this resource.</p>
+    <a href="{% url 'destinations:home' %}" class="btn btn-saffron px-4">Return Home</a>
+  </div>
+</section>
+{% endblock %}

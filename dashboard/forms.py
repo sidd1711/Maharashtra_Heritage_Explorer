@@ -1,4 +1,5 @@
 from django import forms
+from config.validators import validate_image_file
 from destinations.models import Destination, DestinationCategory, DestinationImage
 from heritage.models import HeritageArticle
 from resources.models import VisitorResource
@@ -14,6 +15,14 @@ class StyledModelForm(forms.ModelForm):
                 field.widget.attrs.setdefault('class', 'form-select')
             else:
                 field.widget.attrs.setdefault('class', 'form-control')
+
+    def clean(self):
+        cleaned = super().clean()
+        for field_name in ('cover_image', 'image'):
+            uploaded = cleaned.get(field_name)
+            if uploaded and hasattr(uploaded, 'content_type'):
+                validate_image_file(uploaded)
+        return cleaned
 
 
 class DestinationForm(StyledModelForm):

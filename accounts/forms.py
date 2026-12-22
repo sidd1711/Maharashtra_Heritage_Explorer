@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from config.validators import validate_image_file
 from .models import UserProfile
 
 
@@ -47,3 +48,9 @@ class UserProfileForm(forms.ModelForm):
         for name, field in self.fields.items():
             css = 'form-control'
             field.widget.attrs.setdefault('class', css)
+
+    def clean_avatar(self):
+        avatar = self.cleaned_data.get('avatar')
+        if avatar and hasattr(avatar, 'size'):
+            validate_image_file(avatar)
+        return avatar

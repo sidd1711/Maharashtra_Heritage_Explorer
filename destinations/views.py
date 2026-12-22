@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, F, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from heritage.models import HeritageArticle
 from reviews.forms import DestinationReviewForm
@@ -167,5 +168,9 @@ def toggle_favorite_view(request, slug):
         messages.info(request, f'Removed "{destination.name}" from your saved destinations.')
     else:
         messages.success(request, f'Saved "{destination.name}" to your favorites.')
-    next_url = request.POST.get('next') or destination.get_absolute_url()
+    next_url = request.POST.get('next', '')
+    if not url_has_allowed_host_and_scheme(
+        next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+    ):
+        next_url = destination.get_absolute_url()
     return redirect(next_url)

@@ -1,12 +1,25 @@
+import logging
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
+from django.core.cache import cache
 from django.shortcuts import redirect, render
 from destinations.models import Favorite
 from itineraries.models import TravelItinerary
 from reviews.models import DestinationReview
 from .forms import UserProfileForm, UserRegistrationForm
+
+security_logger = logging.getLogger('heritage.security')
+MAX_LOGIN_ATTEMPTS = 5
+LOCKOUT_SECONDS = 300
+
+
+def _client_ip(request):
+    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
+    if forwarded:
+        return forwarded.split(',')[0].strip()
+    return request.META.get('REMOTE_ADDR', 'unknown')
 
 
 def register_view(request):
@@ -27,6 +40,44 @@ def register_view(request):
 class HeritageLoginView(LoginView):
     template_name = 'accounts/login.html'
     redirect_authenticated_user = True
+
+    def _rate_key(self, request):
+        ip = _client_ip(request)
+        username = (request.POST.get('username') or '').strip().lower()
+        return f'login_fail:{ip}:{username}'
+
+    def post(self, request, *args, **kwargs):
+        key = self._rate_key(request)
+        attempts = cache.get(key, 0)
+        if attempts >= MAX_LOGIN_ATTEMPTS:
+            security_logger.warning(
+                'Login temporarily locked for IP=%s username=%s',
+                _client_ip(request),
+                (request.POST.get('username') or '').strip().lower(),
+            )
+            messages.error(
+                request,
+                'Too many failed login attempts. Please wait 5 minutes before trying again.',
+            )
+            form = self.get_form()
+            return self.render_to_response(self.get_context_data(form=form), status=429)
+        return super().post(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        cache.delete(self._rate_key(self.request))
+        return super().form_valid(form)
+
+    def form_invalid(self, form):
+        key = self._rate_key(self.request)
+        attempts = cache.get(key, 0) + 1
+        cache.set(key, attempts, LOCKOUT_SECONDS)
+        security_logger.warning(
+            'Failed login attempt (%s/%s) from IP=%s',
+            attempts,
+            MAX_LOGIN_ATTEMPTS,
+            _client_ip(self.request),
+        )
+        return super().form_invalid(form)
 
 
 class HeritageLogoutView(LogoutView):
