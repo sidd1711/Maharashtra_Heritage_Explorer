@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In — Maharashtra Heritage Explorer{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="bg-white p-4 p-md-5 rounded-4 border shadow-sm">
+          <div class="text-center mb-4">
+            <i class="fa-solid fa-gopuram fa-2x text-saffron mb-2"></i>
+            <h2 class="font-editorial mb-1">Welcome Back</h2>
+            <p class="small text-muted-editorial">Sign in to access saved destinations, itineraries, and reviews.</p>
+          </div>
+          <form method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+              <div class="alert alert-danger small">{{ form.non_field_errors }}</div>
+            {% endif %}
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Username</label>
+              <input type="text" name="username" class="form-control" required autofocus>
+            </div>
+            <div class="mb-4">
+              <label class="form-label small fw-semibold">Password</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-saffron w-100 py-2">Sign In</button>
+          </form>
+          <p class="text-center small text-muted-editorial mt-4 mb-0">
+            New to Maharashtra Heritage Explorer? <a href="{% url 'accounts:register' %}" class="text-saffron fw-semibold">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

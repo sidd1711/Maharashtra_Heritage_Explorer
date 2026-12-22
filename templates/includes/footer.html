@@ -1,0 +1,50 @@
+<footer class="footer-heritage mt-auto">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h5 class="text-white font-editorial mb-3">
+          <i class="fa-solid fa-gopuram text-gold me-2"></i>Maharashtra Heritage Explorer
+        </h5>
+        <p class="small mb-2">Discover Maharashtra. Explore Its Heritage.</p>
+        <p class="small text-white-50">
+          A centralized cultural and tourism platform showcasing Maharashtra's forts, UNESCO caves, temples, traditions, and curated travel routes.
+        </p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="text-gold text-uppercase small fw-bold mb-3">Explore</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="{% url 'destinations:list' %}">All Destinations</a></li>
+          <li><a href="{% url 'tourism_map:map' %}">Tourism Map</a></li>
+          <li><a href="{% url 'itineraries:planner' %}">Itinerary Planner</a></li>
+          <li><a href="{% url 'heritage:list' %}">Culture &amp; Heritage Hub</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6 class="text-gold text-uppercase small fw-bold mb-3">Visitor Support</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="{% url 'resources:index' %}#guidelines">Travel Guidelines</a></li>
+          <li><a href="{% url 'resources:index' %}#safety">Visitor Safety</a></li>
+          <li><a href="{% url 'resources:index' %}#emergency">Emergency Contacts</a></li>
+          <li><a href="{% url 'resources:index' %}#faq">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="text-gold text-uppercase small fw-bold mb-3">Account</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          {% if user.is_authenticated %}
+            <li><a href="{% url 'accounts:profile' %}">My Profile &amp; Favorites</a></li>
+            <li><a href="{% url 'itineraries:list' %}">Saved Itineraries</a></li>
+          {% else %}
+            <li><a href="{% url 'accounts:login' %}">Sign In</a></li>
+            <li><a href="{% url 'accounts:register' %}">Create Account</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-white-50">
+      <span>&copy; {% now "Y" %} Maharashtra Heritage Explorer. Built with Django, Bootstrap 5 &amp; OpenStreetMap.</span>
+      <span class="mt-2 mt-md-0">Preserving &amp; Promoting Maharashtra's Living Heritage</span>
+    </div>
+  </div>
+</footer>

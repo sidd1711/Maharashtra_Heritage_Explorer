@@ -1,0 +1,68 @@
+<nav class="navbar navbar-expand-lg navbar-dark navbar-heritage sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'destinations:home' %}">
+      <i class="fa-solid fa-gopuram text-gold"></i>
+      <span>Maharashtra Heritage</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'destinations:list' %}">Destinations</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'tourism_map:map' %}">Interactive Map</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'itineraries:planner' %}">Itinerary Planner</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'heritage:list' %}">Culture Hub</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'resources:index' %}">Visitor Info</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        {% if user.is_authenticated %}
+          {% if user.is_staff %}
+            <li class="nav-item">
+              <a class="nav-link text-gold" href="{% url 'dashboard:overview' %}">
+                <i class="fa-solid fa-chart-line me-1"></i>Admin Dashboard
+              </a>
+            </li>
+          {% endif %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-regular fa-user-circle me-1"></i>{{ user.username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="fa-solid fa-id-badge me-2"></i>My Profile</a></li>
+              <li><a class="dropdown-item" href="{% url 'itineraries:list' %}"><i class="fa-solid fa-route me-2"></i>My Itineraries</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="post" action="{% url 'accounts:logout' %}" class="px-3 py-1">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                    <i class="fa-solid fa-right-from-bracket me-1"></i>Logout
+                  </button>
+                </form>
+              </li>
+            </ul>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="btn btn-saffron btn-sm px-3" href="{% url 'accounts:register' %}">Join Explorer</a>
+          </li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

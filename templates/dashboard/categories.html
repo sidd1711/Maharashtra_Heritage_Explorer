@@ -1,0 +1,38 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+<h2 class="font-editorial mb-4">Heritage Categories</h2>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="kpi-card table-responsive">
+      <table class="table align-middle small mb-0">
+        <thead><tr><th>Icon</th><th>Name</th><th>Destinations</th></tr></thead>
+        <tbody>
+          {% for cat in categories %}
+            <tr>
+              <td><i class="{{ cat.icon_class }} text-saffron"></i></td>
+              <td class="fw-semibold">{{ cat.name }}</td>
+              <td>{{ cat.dest_count }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="kpi-card">
+      <h5 class="font-editorial mb-3">Add Category</h5>
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">{{ field.label }}</label>
+            {{ field }}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-saffron w-100">Create Category</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

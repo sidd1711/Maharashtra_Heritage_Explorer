@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile — Maharashtra Heritage Explorer{% endblock %}
+
+{% block content %}
+<section class="py-4 bg-indigo text-white">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <span class="hero-eyebrow mb-1">Explorer Profile</span>
+      <h1 class="text-white font-editorial mb-0">{{ user.get_full_name|default:user.username }}</h1>
+      <p class="small text-white-50 mb-0">{{ user.email }}</p>
+    </div>
+    {% if user.is_staff %}
+      <a href="{% url 'dashboard:overview' %}" class="btn btn-saffron">
+        <i class="fa-solid fa-chart-line me-1"></i>Admin Dashboard
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="bg-white p-4 rounded-3 border shadow-sm">
+          <h4 class="font-editorial mb-3">Profile Settings</h4>
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">{{ field.label }}</label>
+                {{ field }}
+                {% for err in field.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-saffron w-100">Update Profile</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <ul class="nav nav-tabs heritage-tabs bg-white px-3 rounded-top border" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#prof-favs" type="button" role="tab"><i class="fa-solid fa-heart text-saffron me-1"></i>My Favorites ({{ favorites|length }})</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#prof-itin" type="button" role="tab"><i class="fa-solid fa-route text-saffron me-1"></i>My Itineraries ({{ itineraries|length }})</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#prof-rev" type="button" role="tab"><i class="fa-solid fa-star text-saffron me-1"></i>My Reviews ({{ user_reviews|length }})</button></li>
+        </ul>
+
+        <div class="tab-content bg-white p-4 border border-top-0 rounded-bottom shadow-sm">
+          <div class="tab-pane fade show active" id="prof-favs" role="tabpanel">
+            <div class="row g-3">
+              {% for fav in favorites %}
+                <div class="col-md-6">
+                  {% include 'includes/destination_card.html' with destination=fav.destination %}
+                </div>
+              {% empty %}
+                <div class="col-12 text-center py-3">
+                  <p class="small text-muted-editorial mb-2">No favorite destinations saved yet.</p>
+                  <a href="{% url 'destinations:list' %}" class="btn btn-sm btn-saffron">Explore Destinations</a>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="prof-itin" role="tabpanel">
+            <div class="d-flex justify-content-end mb-3">
+              <a href="{% url 'itineraries:planner' %}" class="btn btn-sm btn-saffron">New Itinerary</a>
+            </div>
+            {% for it in itineraries %}
+              <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                <div>
+                  <a href="{% url 'itineraries:detail' it.pk %}" class="fw-bold text-indigo text-decoration-none">{{ it.title }}</a>
+                  <div class="small text-muted-editorial">{{ it.duration_days }} Days &middot; {{ it.total_stops }} Stops</div>
+                </div>
+                <a href="{% url 'itineraries:detail' it.pk %}" class="btn btn-sm btn-outline-indigo">Open</a>
+              </div>
+            {% empty %}
+              <p class="small text-muted-editorial mb-0">You have not saved any itineraries yet.</p>
+            {% endfor %}
+          </div>
+
+          <div class="tab-pane fade" id="prof-rev">
+            {% for rev in user_reviews %}
+              <div class="border-bottom py-2">
+                <div class="d-flex justify-content-between">
+                  <a href="{{ rev.destination.get_absolute_url }}" class="fw-bold text-indigo text-decoration-none">{{ rev.destination.name }}</a>
+                  <span class="badge {% if rev.status == 'approved' %}bg-success{% elif rev.status == 'rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                    {{ rev.get_status_display }}
+                  </span>
+                </div>
+                <div class="small text-muted-editorial">{{ rev.rating }}/5 &mdash; {{ rev.comment|truncatechars:120 }}</div>
+              </div>
+            {% empty %}
+              <p class="small text-muted-editorial mb-0">You have not submitted any reviews yet.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

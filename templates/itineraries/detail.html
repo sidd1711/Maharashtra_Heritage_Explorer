@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ itinerary.title }} — Maharashtra Heritage Explorer{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-indigo text-white">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+      <span class="hero-eyebrow mb-1">Saved Itinerary</span>
+      <h1 class="text-white font-editorial mb-1">{{ itinerary.title }}</h1>
+      <p class="small text-white-50 mb-0">
+        {{ itinerary.duration_days }} Day{{ itinerary.duration_days|pluralize }}
+        {% if itinerary.start_date %}&middot; Starting {{ itinerary.start_date|date:"M d, Y" }}{% endif %}
+        &middot; Approx. {{ total_km }} km (straight-line)
+        {% if estimated_cost is not None %}&middot; Est. Entry: INR {{ estimated_cost }}{% endif %}
+      </p>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{% url 'itineraries:edit' itinerary.pk %}" class="btn btn-saffron">
+        <i class="fa-solid fa-pen me-1"></i>Edit Itinerary
+      </a>
+      <a href="{% url 'itineraries:list' %}" class="btn btn-outline-light">All Itineraries</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        {% for day in days %}
+          <div class="bg-white p-4 rounded-3 border shadow-sm mb-4">
+            <h4 class="font-editorial mb-3">Day {{ day.day_number }}</h4>
+            {% for stop in day.stops.all %}
+              <div class="d-flex justify-content-between align-items-start border-bottom py-2">
+                <div>
+                  <span class="badge bg-warning text-dark me-2">#{{ stop.stop_order }}</span>
+                  <a href="{{ stop.destination.get_absolute_url }}" class="fw-bold text-indigo text-decoration-none">
+                    {{ stop.destination.name }}
+                  </a>
+                  <div class="small text-muted-editorial">
+                    {{ stop.destination.category.name }} &middot; {{ stop.destination.district.name }}
+                  </div>
+                  {% if stop.notes %}<div class="small text-muted-editorial mt-1">{{ stop.notes }}</div>{% endif %}
+                </div>
+                <a href="{{ stop.destination.get_absolute_url }}" class="btn btn-sm btn-outline-indigo">Details</a>
+              </div>
+            {% empty %}
+              <p class="small text-muted-editorial mb-0">No stops assigned to Day {{ day.day_number }}.</p>
+            {% endfor %}
+          </div>
+        {% endfor %}
+
+        {% if segments %}
+          <div class="bg-white p-4 rounded-3 border shadow-sm">
+            <h5 class="font-editorial mb-3">Approximate Inter-Stop Distances</h5>
+            <ul class="list-unstyled small mb-0 d-grid gap-2">
+              {% for seg in segments %}
+                <li>
+                  <i class="fa-solid fa-arrow-right text-saffron me-2"></i>
+                  <strong>{{ seg.from }}</strong> &rarr; <strong>{{ seg.to }}</strong>: ~{{ seg.km }} km (straight-line)
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="col-lg-5">
+        <div class="bg-white p-3 rounded-3 border shadow-sm">
+          <h5 class="font-editorial mb-3">Route Stops Map</h5>
+          <div id="itineraryMap" class="map-container-sm"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{{ map_points|json_script:"itinerary-map-points" }}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const pts = JSON.parse(document.getElementById('itinerary-map-points').textContent || '[]');
+  const map = L.map('itineraryMap').setView([19.1, 75.5], 6);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  if (pts.length > 0) {
+    const latlngs = pts.map(p => [p.lat, p.lng]);
+    pts.forEach((p, idx) => {
+      L.marker([p.lat, p.lng]).addTo(map)
+        .bindPopup(`<strong>Stop ${idx + 1} (Day ${p.day}): ${p.name}</strong><br><a href="${p.url}">View Site</a>`);
+    });
+    if (latlngs.length > 1) {
+      L.polyline(latlngs, { color: '#D97732', dashArray: '6, 6' }).addTo(map);
+    }
+    map.fitBounds(latlngs, { padding: [30, 30], maxZoom: 10 });
+  }
+});
+</script>
+{% endblock %}

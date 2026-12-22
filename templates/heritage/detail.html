@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ article.title }} — Culture &amp; Heritage Hub{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-indigo text-white">
+  <div class="container">
+    <span class="badge bg-warning text-dark mb-2">{{ article.get_topic_display }}</span>
+    <h1 class="text-white font-editorial display-5 mb-2">{{ article.title }}</h1>
+    <p class="small text-white-50 mb-0">
+      <i class="fa-regular fa-clock me-1"></i>{{ article.reading_time_minutes }} min read
+      &middot; Updated {{ article.updated_at|date:"M d, Y" }}
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-9">
+        <article class="bg-white p-4 p-md-5 rounded-3 border shadow-sm">
+          {% if article.cover_image %}
+            <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" class="img-fluid rounded-3 mb-4 w-100" style="max-height: 420px; object-fit: cover;">
+          {% endif %}
+          <p class="lead fw-medium text-indigo mb-4">{{ article.summary }}</p>
+          <hr class="my-4">
+          <div class="fs-6" style="white-space: pre-line; line-height: 1.8;">{{ article.content }}</div>
+
+          {% if article.references %}
+            <div class="mt-5 p-3 bg-ivory rounded-3 border">
+              <h6 class="font-editorial mb-2"><i class="fa-solid fa-book me-2 text-gold"></i>References &amp; Further Reading</h6>
+              <p class="small text-muted-editorial mb-0" style="white-space: pre-line;">{{ article.references }}</p>
+            </div>
+          {% endif %}
+        </article>
+
+        {% if related_articles %}
+          <div class="mt-5">
+            <h4 class="font-editorial mb-3">Related Cultural Articles</h4>
+            <div class="row g-3">
+              {% for rel in related_articles %}
+                <div class="col-md-4">
+                  <div class="heritage-card p-3">
+                    <h6 class="font-editorial mb-1">
+                      <a href="{{ rel.get_absolute_url }}" class="text-decoration-none text-indigo stretched-link">{{ rel.title }}</a>
+                    </h6>
+                    <small class="text-muted-editorial">{{ rel.reading_time_minutes }} min read</small>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

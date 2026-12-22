@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Visitor Information &amp; Resources — Maharashtra Heritage Explorer{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-indigo text-white">
+  <div class="container">
+    <span class="hero-eyebrow mb-1">Traveler Support</span>
+    <h1 class="text-white font-editorial mb-2">Visitor Information &amp; Resources</h1>
+    <p class="text-white-50 mb-0">Official helplines, travel guidelines, safety advisories, transport guidance, and frequently asked questions.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <ul class="nav nav-tabs heritage-tabs bg-white px-3 rounded-top border" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#res-guidelines" type="button"><i class="fa-solid fa-compass me-1 text-saffron"></i>Guidelines &amp; Safety</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#res-transport" type="button"><i class="fa-solid fa-train me-1 text-saffron"></i>Transport &amp; Stay</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#res-emergency" type="button"><i class="fa-solid fa-phone-volume me-1 text-saffron"></i>Emergency &amp; Official</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#res-faq" type="button"><i class="fa-solid fa-circle-question me-1 text-saffron"></i>FAQs</button></li>
+    </ul>
+
+    <div class="tab-content bg-white p-4 p-md-5 border border-top-0 rounded-bottom shadow-sm">
+      <!-- Guidelines, Safety & Responsible Tourism -->
+      <div class="tab-pane fade show active" id="res-guidelines">
+        <div class="row g-4" id="guidelines">
+          <div class="col-md-4">
+            <h4 class="font-editorial mb-3">Travel Guidelines</h4>
+            {% for item in grouped.guidelines %}
+              <div class="info-fact-box mb-3 h-auto">
+                <h6 class="fw-bold mb-1">{{ item.title }}</h6>
+                <p class="small text-muted-editorial mb-0">{{ item.content }}</p>
+              </div>
+            {% empty %}<p class="small text-muted-editorial">No guidelines added yet.</p>{% endfor %}
+          </div>
+          <div class="col-md-4" id="safety">
+            <h4 class="font-editorial mb-3">Visitor Safety</h4>
+            {% for item in grouped.safety %}
+              <div class="info-fact-box mb-3 h-auto">
+                <h6 class="fw-bold mb-1">{{ item.title }}</h6>
+                <p class="small text-muted-editorial mb-0">{{ item.content }}</p>
+              </div>
+            {% empty %}<p class="small text-muted-editorial">No safety advisories added yet.</p>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <h4 class="font-editorial mb-3">Responsible Tourism</h4>
+            {% for item in grouped.responsible %}
+              <div class="info-fact-box mb-3 h-auto">
+                <h6 class="fw-bold mb-1">{{ item.title }}</h6>
+                <p class="small text-muted-editorial mb-0">{{ item.content }}</p>
+              </div>
+            {% empty %}<p class="small text-muted-editorial">No entries added yet.</p>{% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Transport & Accommodation -->
+      <div class="tab-pane fade" id="res-transport">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h4 class="font-editorial mb-3">Local Transportation</h4>
+            {% for item in grouped.transport %}
+              <div class="info-fact-box mb-3 h-auto">
+                <h6 class="fw-bold mb-1">{{ item.title }}</h6>
+                <p class="small text-muted-editorial mb-0">{{ item.content }}</p>
+              </div>
+            {% empty %}<p class="small text-muted-editorial">Information not available.</p>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <h4 class="font-editorial mb-3">Accommodation Guidance</h4>
+            {% for item in grouped.accommodation %}
+              <div class="info-fact-box mb-3 h-auto">
+                <h6 class="fw-bold mb-1">{{ item.title }}</h6>
+                <p class="small text-muted-editorial mb-0">{{ item.content }}</p>
+              </div>
+            {% empty %}<p class="small text-muted-editorial">Information not available.</p>{% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency & Official Links -->
+      <div class="tab-pane fade" id="res-emergency">
+        <div class="row g-4" id="emergency">
+          <div class="col-md-6">
+            <h4 class="font-editorial mb-3">Verified Emergency Contacts</h4>
+            {% for item in grouped.emergency %}
+              <div class="info-fact-box mb-3 h-auto">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h6 class="fw-bold mb-1">{{ item.title }}</h6>
+                  {% if item.contact_info %}<span class="badge bg-danger">{{ item.contact_info }}</span>{% endif %}
+                </div>
+                <p class="small text-muted-editorial mb-0">{{ item.content }}</p>
+              </div>
+            {% empty %}<p class="small text-muted-editorial">No emergency contacts added yet.</p>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <h4 class="font-editorial mb-3">Official Tourism Resources</h4>
+            {% for item in grouped.official_links %}
+              <div class="info-fact-box mb-3 h-auto">
+                <h6 class="fw-bold mb-1">{{ item.title }}</h6>
+                <p class="small text-muted-editorial mb-2">{{ item.content }}</p>
+                {% if item.external_url %}
+                  <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer" class="small text-saffron fw-semibold">
+                    Visit Official Portal <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                  </a>
+                {% endif %}
+              </div>
+            {% empty %}<p class="small text-muted-editorial">No official links added yet.</p>{% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQs -->
+      <div class="tab-pane fade" id="res-faq">
+        <h4 class="font-editorial mb-3" id="faq">Frequently Asked Questions</h4>
+        <div class="accordion" id="faqAccordion">
+          {% for item in grouped.faqs %}
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse{{ item.id }}">
+                  {{ item.title }}
+                </button>
+              </h2>
+              <div id="faqCollapse{{ item.id }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqAccordion">
+                <div class="accordion-body small text-muted-editorial">{{ item.content }}</div>
+              </div>
+            </div>
+          {% empty %}
+            <p class="small text-muted-editorial mb-0">No FAQs available yet.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

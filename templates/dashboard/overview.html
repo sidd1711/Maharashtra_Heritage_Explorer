@@ -1,0 +1,136 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2 class="font-editorial mb-0">Administration Overview</h2>
+    <p class="small text-muted-editorial mb-0">Platform metrics, content analytics, and recent visitor activity.</p>
+  </div>
+  <a href="{% url 'dashboard:destination_add' %}" class="btn btn-saffron">
+    <i class="fa-solid fa-plus me-1"></i>Add Destination
+  </a>
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-xl-3">
+    <div class="kpi-card">
+      <div class="small text-muted-editorial">Total Destinations</div>
+      <div class="fs-2 fw-bold text-indigo">{{ total_destinations }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="kpi-card">
+      <div class="small text-muted-editorial">Registered Users</div>
+      <div class="fs-2 fw-bold text-indigo">{{ total_users }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="kpi-card">
+      <div class="small text-muted-editorial">Saved Itineraries</div>
+      <div class="fs-2 fw-bold text-indigo">{{ total_itineraries }}</div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-xl-3">
+    <div class="kpi-card">
+      <div class="small text-muted-editorial">Reviews (Pending / Total)</div>
+      <div class="fs-2 fw-bold text-saffron">{{ review_stats.pending }} <span class="fs-6 text-muted-editorial">/ {{ review_stats.total }}</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row g-4 mb-4">
+  <div class="col-lg-7">
+    <div class="kpi-card h-100">
+      <h5 class="font-editorial mb-3">Destinations by Category</h5>
+      <canvas id="categoryChart" height="140"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="kpi-card h-100">
+      <h5 class="font-editorial mb-3">Destinations by Region</h5>
+      <canvas id="regionChart" height="180"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Reviews -->
+<div class="kpi-card">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="font-editorial mb-0">Recent Visitor Feedback</h5>
+    <a href="{% url 'dashboard:reviews' %}" class="btn btn-sm btn-outline-indigo">Moderate All</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0 small">
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th>User</th>
+          <th>Rating</th>
+          <th>Status</th>
+          <th>Submitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rev in recent_reviews %}
+          <tr>
+            <td class="fw-semibold">{{ rev.destination.name }}</td>
+            <td>{{ rev.user.username }}</td>
+            <td>{{ rev.rating }} / 5</td>
+            <td>
+              <span class="badge {% if rev.status == 'approved' %}bg-success{% elif rev.status == 'rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
+                {{ rev.get_status_display }}
+              </span>
+            </td>
+            <td>{{ rev.created_at|date:"M d, Y" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="text-center text-muted-editorial">No reviews submitted yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{{ category_labels|json_script:"cat-labels" }}
+{{ category_counts|json_script:"cat-counts" }}
+{{ region_labels|json_script:"reg-labels" }}
+{{ region_counts|json_script:"reg-counts" }}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const catLabels = JSON.parse(document.getElementById('cat-labels').textContent || '[]');
+  const catCounts = JSON.parse(document.getElementById('cat-counts').textContent || '[]');
+  const regLabels = JSON.parse(document.getElementById('reg-labels').textContent || '[]');
+  const regCounts = JSON.parse(document.getElementById('reg-counts').textContent || '[]');
+
+  new Chart(document.getElementById('categoryChart'), {
+    type: 'bar',
+    data: {
+      labels: catLabels,
+      datasets: [{
+        label: 'Destinations',
+        data: catCounts,
+        backgroundColor: '#D97732',
+        borderRadius: 6
+      }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+  });
+
+  new Chart(document.getElementById('regionChart'), {
+    type: 'doughnut',
+    data: {
+      labels: regLabels,
+      datasets: [{
+        data: regCounts,
+        backgroundColor: ['#18243A', '#D97732', '#C6A15B', '#4A6FA5', '#747474']
+      }]
+    },
+    options: { responsive: true }
+  });
+});
+</script>
+{% endblock %}

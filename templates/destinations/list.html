@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Explore Destinations — Maharashtra Heritage Explorer{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-indigo text-white">
+  <div class="container">
+    <span class="hero-eyebrow mb-1">Heritage Directory</span>
+    <h1 class="text-white font-editorial mb-2">Explore Maharashtra Destinations</h1>
+    <p class="text-white-50 mb-0">Filter by region, heritage category, or keyword to discover iconic and lesser-known sites.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Filter Bar -->
+    <form method="get" class="bg-white p-3 p-md-4 rounded-3 shadow-sm border mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Search</label>
+          <input type="text" name="q" value="{{ selected_q }}" class="form-control" placeholder="Fort, cave, temple, district...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Category</label>
+          <select name="category" class="form-select">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small fw-semibold">Region</label>
+          <select name="region" class="form-select">
+            <option value="">All Regions</option>
+            {% for reg in regions %}
+              <option value="{{ reg.slug }}" {% if selected_region == reg.slug %}selected{% endif %}>{{ reg.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small fw-semibold">Sort By</label>
+          <select name="sort" class="form-select">
+            <option value="name" {% if selected_sort == 'name' %}selected{% endif %}>Alphabetical</option>
+            <option value="popular" {% if selected_sort == 'popular' %}selected{% endif %}>Most Viewed</option>
+            <option value="recent" {% if selected_sort == 'recent' %}selected{% endif %}>Recently Added</option>
+          </select>
+        </div>
+        <div class="col-md-1 d-grid">
+          <button type="submit" class="btn btn-saffron"><i class="fa-solid fa-filter"></i></button>
+        </div>
+      </div>
+    </form>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <p class="small text-muted-editorial mb-0">
+        Showing <strong>{{ page_obj.paginator.count }}</strong> destination{{ page_obj.paginator.count|pluralize }}
+      </p>
+      {% if selected_q or selected_category or selected_region %}
+        <a href="{% url 'destinations:list' %}" class="small text-saffron text-decoration-none fw-semibold">
+          <i class="fa-solid fa-rotate-left me-1"></i>Clear Filters
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="row g-4">
+      {% for destination in page_obj %}
+        <div class="col-md-6 col-lg-4">
+          {% include 'includes/destination_card.html' %}
+        </div>
+      {% empty %}
+        <div class="col-12">
+          <div class="bg-white p-5 rounded-3 text-center border">
+            <i class="fa-solid fa-compass fa-2x text-gold mb-3"></i>
+            <h4 class="font-editorial">No matching destinations found</h4>
+            <p class="text-muted-editorial mb-3">Try broadening your search terms or clearing the active filters.</p>
+            <a href="{% url 'destinations:list' %}" class="btn btn-saffron">Show All Destinations</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% include 'includes/pagination.html' %}
+  </div>
+</section>
+{% endblock %}

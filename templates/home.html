@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Maharashtra Heritage Explorer — Discover Maharashtra. Explore Its Heritage.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<!-- 1. Hero Section -->
+<section class="hero-section" style="background-image: url('{% static 'images/hero-maharashtra.jpg' %}');">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-9">
+        <span class="hero-eyebrow"><i class="fa-solid fa-compass me-2"></i>Discover Maharashtra. Explore Its Heritage.</span>
+        <h1 class="hero-title mb-3">Discover the Soul of Maharashtra.</h1>
+        <p class="lead text-white-50 mb-4 mx-auto" style="max-width: 700px;">
+          Journey through Sahyadri hill forts, UNESCO rock-cut caves, sacred temples, living cultural traditions, and coastal wonders—curated with verified historical context and interactive trip planning.
+        </p>
+
+        <!-- Prominent Search Interface -->
+        <form action="{% url 'destinations:list' %}" method="get" class="hero-search-card text-start mb-4">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-5">
+              <div class="input-group">
+                <span class="input-group-text bg-transparent border-0 text-muted-editorial">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" name="q" class="form-control border-0 shadow-none" placeholder="Search forts, caves, temples, or districts...">
+              </div>
+            </div>
+            <div class="col-md-3">
+              <select name="region" class="form-select border-0 shadow-none text-charcoal">
+                <option value="">All Regions</option>
+                {% for region in regions %}
+                  <option value="{{ region.slug }}">{{ region.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select name="category" class="form-select border-0 shadow-none text-charcoal">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                  <option value="{{ cat.slug }}">{{ cat.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-2 d-grid">
+              <button type="submit" class="btn btn-saffron py-2">Search</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="{% url 'destinations:list' %}" class="btn btn-saffron px-4 py-2">
+            <i class="fa-solid fa-compass me-2"></i>Explore Destinations
+          </a>
+          <a href="{% url 'itineraries:planner' %}" class="btn btn-outline-light px-4 py-2">
+            <i class="fa-solid fa-route me-2"></i>Plan Your Itinerary
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Heritage Categories -->
+<section class="section-padding bg-white border-bottom">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-eyebrow">Curated Themes</div>
+      <h2 class="mb-2">Explore by Heritage Category</h2>
+      <div class="editorial-divider mx-auto"></div>
+    </div>
+    <div class="row g-3 justify-content-center">
+      {% for cat in categories %}
+        <div class="col-6 col-md-4 col-lg-3">
+          <a href="{% url 'destinations:list' %}?category={{ cat.slug }}" class="category-tile">
+            <i class="{{ cat.icon_class }} d-block"></i>
+            <h6 class="fw-bold mb-1">{{ cat.name }}</h6>
+            <span class="small text-muted-editorial">{{ cat.dest_count }} destination{{ cat.dest_count|pluralize }}</span>
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 3. Featured Destinations -->
+<section class="section-padding">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+      <div>
+        <div class="section-eyebrow">Iconic Landmarks</div>
+        <h2 class="mb-0">Featured Destinations</h2>
+        <div class="editorial-divider"></div>
+      </div>
+      <a href="{% url 'destinations:list' %}" class="btn btn-outline-indigo mt-3 mt-md-0">
+        View All Destinations <i class="fa-solid fa-arrow-right ms-1"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+      {% for destination in featured_destinations %}
+        <div class="col-md-6 col-lg-4">
+          {% include 'includes/destination_card.html' %}
+        </div>
+      {% empty %}
+        <div class="col-12">
+          <div class="alert alert-light border text-center">No featured destinations available yet.</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Historical & Cultural Storytelling -->
+<section class="section-padding bg-white border-top border-bottom">
+  <div class="container">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+      <div>
+        <div class="section-eyebrow">Culture &amp; Heritage Hub</div>
+        <h2 class="mb-0">Stories of Valor, Faith &amp; Craft</h2>
+        <div class="editorial-divider"></div>
+      </div>
+      <a href="{% url 'heritage:list' %}" class="btn btn-outline-indigo mt-3 mt-md-0">
+        Read All Articles <i class="fa-solid fa-book-open ms-1"></i>
+      </a>
+    </div>
+    <div class="row g-4">
+      {% for article in featured_articles %}
+        <div class="col-md-4">
+          <div class="heritage-card p-4">
+            <span class="category-badge align-self-start mb-3">
+              <i class="fa-solid fa-feather-pointed"></i>{{ article.get_topic_display }}
+            </span>
+            <h5 class="font-editorial mb-2">
+              <a href="{{ article.get_absolute_url }}" class="text-decoration-none text-indigo stretched-link">
+                {{ article.title }}
+              </a>
+            </h5>
+            <p class="small text-muted-editorial flex-grow-1">{{ article.summary|truncatechars:140 }}</p>
+            <div class="small text-saffron fw-semibold pt-2 border-top">
+              Read Article ({{ article.reading_time_minutes }} min) <i class="fa-solid fa-arrow-right ms-1"></i>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. Interactive Destination Map Preview -->
+<section class="section-padding">
+  <div class="container">
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-5">
+        <div class="section-eyebrow">Geographical Discovery</div>
+        <h2 class="mb-3">Interactive Maharashtra Heritage Map</h2>
+        <div class="editorial-divider mb-3"></div>
+        <p class="text-muted-editorial mb-4">
+          Explore verified coordinates of forts, rock-cut caves, temples, and coastal heritage sites across Konkan, Western Maharashtra, Marathwada, Vidarbha, and Khandesh.
+        </p>
+        <a href="{% url 'tourism_map:map' %}" class="btn btn-saffron px-4">
+          <i class="fa-solid fa-map-location-dot me-2"></i>Open Full Interactive Map
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <div id="homeMapPreview" class="map-container-sm shadow-sm"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Popular Experiences & Recently Added -->
+<section class="section-padding bg-white border-top">
+  <div class="container">
+    <div class="mb-4">
+      <div class="section-eyebrow">Traveler Favorites</div>
+      <h2 class="mb-0">Popular Heritage Experiences</h2>
+      <div class="editorial-divider"></div>
+    </div>
+    <div class="row g-4">
+      {% for destination in popular_destinations %}
+        <div class="col-md-6 col-lg-3">
+          {% include 'includes/destination_card.html' %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 7. Smart Itinerary Promotion -->
+<section class="py-5 bg-indigo text-white">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="hero-eyebrow mb-2">Smart Trip Organization</span>
+        <h2 class="text-white font-editorial mb-2">Build Your Personal Maharashtra Itinerary</h2>
+        <p class="text-white-50 mb-0">
+          Combine forts, caves, and temples into a day-by-day travel plan with approximate inter-stop distances and verified entry cost estimates.
+        </p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <a href="{% url 'itineraries:planner' %}" class="btn btn-saffron btn-lg px-4">
+          <i class="fa-solid fa-route me-2"></i>Launch Planner
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Tourism Updates Section -->
+<section class="section-padding">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 text-center">
+        <div class="section-eyebrow">Stay Informed</div>
+        <h2 class="mb-2">Heritage &amp; Tourism Updates</h2>
+        <p class="text-muted-editorial mb-4">
+          Receive seasonal travel advisories, monsoon fort safety notices, and newly documented heritage sites across Maharashtra.
+        </p>
+        <form id="newsletterForm" class="row g-2 justify-content-center">
+          <div class="col-sm-8">
+            <input type="email" class="form-control form-control-lg" placeholder="Enter your email address" required>
+          </div>
+          <div class="col-sm-auto d-grid">
+            <button type="submit" class="btn btn-saffron btn-lg px-4">Subscribe</button>
+          </div>
+        </form>
+        <div id="newsletterFeedback" class="alert alert-success mt-3 d-none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{{ map_destinations|json_script:"home-map-data" }}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const mapEl = document.getElementById('homeMapPreview');
+  if (!mapEl) return;
+  const map = L.map('homeMapPreview').setView([19.1, 75.5], 6);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  const points = JSON.parse(document.getElementById('home-map-data').textContent || '[]');
+  points.forEach(p => {
+    L.marker([p.latitude, p.longitude]).addTo(map)
+      .bindPopup(`<strong>${p.name}</strong><br><small>${p['category__name']} &middot; ${p['district__name']}</small><br><a href="/destinations/${p.slug}/">Explore</a>`);
+  });
+});
+</script>
+{% endblock %}

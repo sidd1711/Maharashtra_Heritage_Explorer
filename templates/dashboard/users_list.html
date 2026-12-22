@@ -1,0 +1,21 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+<h2 class="font-editorial mb-4">Registered Users</h2>
+<div class="kpi-card table-responsive">
+  <table class="table table-hover align-middle small mb-0">
+    <thead><tr><th>Username</th><th>Email</th><th>City</th><th>Role</th><th>Joined</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+        <tr>
+          <td class="fw-semibold">{{ u.username }}</td>
+          <td>{{ u.email|default:"—" }}</td>
+          <td>{{ u.profile.city|default:"—" }}</td>
+          <td>{% if u.is_staff %}<span class="badge bg-indigo">Admin</span>{% else %}Explorer{% endif %}</td>
+          <td>{{ u.date_joined|date:"M d, Y" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

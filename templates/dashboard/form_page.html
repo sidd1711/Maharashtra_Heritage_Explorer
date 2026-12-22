@@ -1,0 +1,32 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="font-editorial mb-0">{{ page_title }}</h2>
+  <a href="{% url back_url %}" class="btn btn-outline-indigo">Back</a>
+</div>
+<div class="kpi-card">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="row g-3">
+      {% for field in form %}
+        <div class="col-md-6">
+          {% if field.field.widget.input_type == 'checkbox' %}
+            <div class="form-check mt-4">
+              {{ field }}
+              <label class="form-check-label fw-semibold small">{{ field.label }}</label>
+            </div>
+          {% else %}
+            <label class="form-label small fw-semibold">{{ field.label }}</label>
+            {{ field }}
+          {% endif %}
+          {% for err in field.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="mt-4">
+      <button type="submit" class="btn btn-saffron px-4">Save Changes</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

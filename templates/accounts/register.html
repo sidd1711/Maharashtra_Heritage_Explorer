@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account — Maharashtra Heritage Explorer{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="bg-white p-4 p-md-5 rounded-4 border shadow-sm">
+          <div class="text-center mb-4">
+            <i class="fa-solid fa-compass fa-2x text-saffron mb-2"></i>
+            <h2 class="font-editorial mb-1">Join Maharashtra Heritage Explorer</h2>
+            <p class="small text-muted-editorial">Create a free account to save favorites, build itineraries, and share reviews.</p>
+          </div>
+          <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+              <div class="mb-3">
+                <label class="form-label small fw-semibold">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}<div class="form-text small">{{ field.help_text }}</div>{% endif %}
+                {% for err in field.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-saffron w-100 py-2">Create Account</button>
+          </form>
+          <p class="text-center small text-muted-editorial mt-4 mb-0">
+            Already have an account? <a href="{% url 'accounts:login' %}" class="text-saffron fw-semibold">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

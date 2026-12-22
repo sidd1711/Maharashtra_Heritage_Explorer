@@ -1,0 +1,25 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="font-editorial mb-0">Visitor Information Resources</h2>
+  <a href="{% url 'dashboard:resource_add' %}" class="btn btn-saffron"><i class="fa-solid fa-plus me-1"></i>Add Resource</a>
+</div>
+<div class="kpi-card table-responsive">
+  <table class="table table-hover align-middle small mb-0">
+    <thead><tr><th>Title</th><th>Type</th><th>Active</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+      {% for res in resources %}
+        <tr>
+          <td class="fw-semibold">{{ res.title }}</td>
+          <td>{{ res.get_resource_type_display }}</td>
+          <td>{% if res.is_active %}<span class="badge bg-success">Active</span>{% else %}Inactive{% endif %}</td>
+          <td class="text-end">
+            <a href="{% url 'dashboard:resource_edit' res.pk %}" class="btn btn-sm btn-outline-indigo">Edit</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

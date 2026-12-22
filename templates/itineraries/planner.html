@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if itinerary %}Edit Itinerary{% else %}Smart Itinerary Planner{% endif %} — Maharashtra Heritage Explorer{% endblock %}
+
+{% block content %}
+<section class="py-4 bg-indigo text-white">
+  <div class="container">
+    <span class="hero-eyebrow mb-1">Trip Organization</span>
+    <h1 class="text-white font-editorial mb-1">
+      {% if itinerary %}Edit: {{ itinerary.title }}{% else %}Smart Itinerary Planner{% endif %}
+    </h1>
+    <p class="small text-white-50 mb-0">
+      Organize destinations by day, arrange visit order, and view approximate straight-line distances and verified entry costs.
+    </p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <form method="post" id="itineraryForm">
+      {% csrf_token %}
+      <input type="hidden" name="stops_json" id="stopsJsonInput" value="[]">
+      <div class="row g-4">
+        <!-- Left Column: Trip Details & Add Stop -->
+        <div class="col-lg-5">
+          <div class="bg-white p-4 rounded-3 border shadow-sm mb-4">
+            <h4 class="font-editorial mb-3">1. Trip Details</h4>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Itinerary Title</label>
+              {{ form.title }}
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Duration (Days)</label>
+                {{ form.duration_days }}
+              </div>
+              <div class="col-6">
+                <label class="form-label small fw-semibold">Start Date (Optional)</label>
+                {{ form.start_date }}
+              </div>
+            </div>
+            <div class="mb-0">
+              <label class="form-label small fw-semibold">Description</label>
+              {{ form.description }}
+            </div>
+          </div>
+
+          <div class="bg-white p-4 rounded-3 border shadow-sm">
+            <h4 class="font-editorial mb-3">2. Add Destination Stop</h4>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Destination</label>
+              <select id="destinationSelect" class="form-select">
+                {% for d in destinations %}
+                  <option value="{{ d.id }}">{{ d.name }} ({{ d.district.name }})</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Assign to Day</label>
+              <select id="stopDaySelect" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Stop Notes (Optional)</label>
+              <input type="text" id="stopNotesInput" class="form-control" placeholder="e.g., Morning visit, carry water">
+            </div>
+            <button type="button" id="addStopBtn" class="btn btn-outline-indigo w-100">
+              <i class="fa-solid fa-plus me-1"></i>Add Stop to Itinerary
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Stops & Summary -->
+        <div class="col-lg-7">
+          <div class="bg-white p-4 rounded-3 border shadow-sm mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4 class="font-editorial mb-0">3. Planned Stops</h4>
+              <span class="badge bg-warning text-dark">Day-Wise Order</span>
+            </div>
+            <div id="stopsList"></div>
+          </div>
+
+          <div class="bg-white p-4 rounded-3 border shadow-sm">
+            <h5 class="font-editorial mb-3">Trip Estimates</h5>
+            <div class="row g-3 small mb-4">
+              <div class="col-sm-4">
+                <div class="info-fact-box">
+                  <div class="text-muted-editorial">Total Stops</div>
+                  <div class="fw-bold fs-5" id="summaryTotalStops">0</div>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="info-fact-box">
+                  <div class="text-muted-editorial">Approx. Distance</div>
+                  <div class="fw-bold" id="summaryApproxDist">0.0 km</div>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="info-fact-box">
+                  <div class="text-muted-editorial">Verified Entry Cost</div>
+                  <div class="fw-bold" id="summaryApproxCost">Information not available</div>
+                </div>
+              </div>
+            </div>
+
+            {% if user.is_authenticated %}
+              <button type="submit" class="btn btn-saffron btn-lg w-100">
+                <i class="fa-solid fa-floppy-disk me-2"></i>Save Itinerary
+              </button>
+            {% else %}
+              <div class="alert alert-warning mb-0">
+                <i class="fa-solid fa-lock me-1"></i>
+                Please <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="fw-bold">sign in</a> to save and manage your itinerary.
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{{ destinations_json|json_script:"planner-destinations-data" }}
+{{ existing_stops_json|json_script:"planner-existing-stops" }}
+<script src="{% static 'js/itinerary.js' %}"></script>
+{% endblock %}

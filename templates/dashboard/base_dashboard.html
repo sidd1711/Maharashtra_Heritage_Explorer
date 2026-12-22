@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Admin Dashboard — Maharashtra Heritage Explorer{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body class="dashboard-wrapper">
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <aside class="col-lg-2 col-md-3 dashboard-sidebar p-3">
+        <div class="d-flex align-items-center gap-2 mb-4 pb-3 border-bottom border-secondary">
+          <i class="fa-solid fa-gopuram text-gold"></i>
+          <span class="font-editorial fw-bold">Heritage Admin</span>
+        </div>
+        <nav class="nav flex-column">
+          <a class="nav-link {% if request.resolver_match.url_name == 'overview' %}active{% endif %}" href="{% url 'dashboard:overview' %}">
+            <i class="fa-solid fa-gauge-high me-2"></i>Overview
+          </a>
+          <a class="nav-link {% if 'destination' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:destinations' %}">
+            <i class="fa-solid fa-landmark me-2"></i>Destinations
+          </a>
+          <a class="nav-link {% if request.resolver_match.url_name == 'categories' %}active{% endif %}" href="{% url 'dashboard:categories' %}">
+            <i class="fa-solid fa-tags me-2"></i>Categories
+          </a>
+          <a class="nav-link {% if request.resolver_match.url_name == 'images' %}active{% endif %}" href="{% url 'dashboard:images' %}">
+            <i class="fa-solid fa-images me-2"></i>Gallery Images
+          </a>
+          <a class="nav-link {% if 'article' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:articles' %}">
+            <i class="fa-solid fa-book-open me-2"></i>Culture Articles
+          </a>
+          <a class="nav-link {% if 'resource' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:resources' %}">
+            <i class="fa-solid fa-circle-info me-2"></i>Visitor Resources
+          </a>
+          <a class="nav-link {% if request.resolver_match.url_name == 'reviews' %}active{% endif %}" href="{% url 'dashboard:reviews' %}">
+            <i class="fa-solid fa-star me-2"></i>Review Moderation
+          </a>
+          <a class="nav-link {% if request.resolver_match.url_name == 'users' %}active{% endif %}" href="{% url 'dashboard:users' %}">
+            <i class="fa-solid fa-users me-2"></i>Users
+          </a>
+          <hr class="border-secondary my-3">
+          <a class="nav-link text-gold" href="{% url 'destinations:home' %}">
+            <i class="fa-solid fa-arrow-left me-2"></i>Public Website
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="col-lg-10 col-md-9 p-4">
+        {% include 'includes/messages.html' %}
+        {% block dashboard_content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

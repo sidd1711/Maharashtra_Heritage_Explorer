@@ -1,0 +1,41 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="font-editorial mb-0">Review Moderation</h2>
+  <div class="btn-group btn-group-sm">
+    <a href="{% url 'dashboard:reviews' %}" class="btn btn-outline-indigo {% if not status_filter %}active{% endif %}">All</a>
+    <a href="?status=pending" class="btn btn-outline-indigo {% if status_filter == 'pending' %}active{% endif %}">Pending</a>
+    <a href="?status=approved" class="btn btn-outline-indigo {% if status_filter == 'approved' %}active{% endif %}">Approved</a>
+    <a href="?status=rejected" class="btn btn-outline-indigo {% if status_filter == 'rejected' %}active{% endif %}">Rejected</a>
+  </div>
+</div>
+<div class="kpi-card table-responsive">
+  <table class="table table-hover align-middle small mb-0">
+    <thead><tr><th>Destination</th><th>User</th><th>Rating</th><th>Comment</th><th>Status</th><th class="text-end">Moderate</th></tr></thead>
+    <tbody>
+      {% for rev in reviews %}
+        <tr>
+          <td class="fw-semibold">{{ rev.destination.name }}</td>
+          <td>{{ rev.user.username }}</td>
+          <td>{{ rev.rating }}/5</td>
+          <td>{{ rev.comment|truncatechars:80 }}</td>
+          <td><span class="badge {% if rev.status == 'approved' %}bg-success{% elif rev.status == 'rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">{{ rev.get_status_display }}</span></td>
+          <td class="text-end">
+            <form method="post" action="{% url 'dashboard:review_moderate' rev.pk 'approved' %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-success">Approve</button>
+            </form>
+            <form method="post" action="{% url 'dashboard:review_moderate' rev.pk 'rejected' %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="text-center text-muted-editorial">No reviews found.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

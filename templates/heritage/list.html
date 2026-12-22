@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Culture &amp; Heritage Hub — Maharashtra Heritage Explorer{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-indigo text-white">
+  <div class="container">
+    <span class="hero-eyebrow mb-1">Cultural Documentation</span>
+    <h1 class="text-white font-editorial mb-2">Culture &amp; Heritage Hub</h1>
+    <p class="text-white-50 mb-0">Explore Maratha history, architecture, traditional festivals, historical personalities, and heritage conservation.</p>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container">
+    <!-- Topic Filter Pills -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="{% url 'heritage:list' %}" class="btn btn-sm {% if not selected_topic %}btn-saffron{% else %}btn-outline-indigo{% endif %}">All Topics</a>
+      {% for key, label in topics %}
+        <a href="?topic={{ key }}" class="btn btn-sm {% if selected_topic == key %}btn-saffron{% else %}btn-outline-indigo{% endif %}">
+          {{ label }}
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="row g-4">
+      {% for article in page_obj %}
+        <div class="col-md-6 col-lg-4">
+          <div class="heritage-card">
+            {% if article.cover_image %}
+              <div class="heritage-card-img-wrap">
+                <img src="{{ article.cover_image.url }}" alt="{{ article.title }}" loading="lazy">
+              </div>
+            {% endif %}
+            <div class="p-4 d-flex flex-column flex-grow-1">
+              <span class="category-badge align-self-start mb-2">
+                <i class="fa-solid fa-feather-pointed"></i>{{ article.get_topic_display }}
+              </span>
+              <h4 class="font-editorial mb-2">
+                <a href="{{ article.get_absolute_url }}" class="text-decoration-none text-indigo stretched-link">
+                  {{ article.title }}
+                </a>
+              </h4>
+              <p class="small text-muted-editorial flex-grow-1">{{ article.summary }}</p>
+              <div class="small text-saffron fw-semibold pt-2 border-top">
+                Read Article ({{ article.reading_time_minutes }} min) <i class="fa-solid fa-arrow-right ms-1"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12">
+          <div class="bg-white p-5 rounded-3 border text-center">
+            <h4 class="font-editorial">No articles published in this topic yet.</h4>
+            <a href="{% url 'heritage:list' %}" class="btn btn-saffron mt-2">View All Topics</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% include 'includes/pagination.html' %}
+  </div>
+</section>
+{% endblock %}

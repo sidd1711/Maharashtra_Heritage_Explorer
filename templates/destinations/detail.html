@@ -1,0 +1,392 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ destination.name }} — Maharashtra Heritage Explorer{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<!-- Destination Header Banner -->
+<section class="py-5 bg-indigo text-white">
+  <div class="container">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'destinations:home' %}" class="text-gold text-decoration-none">Home</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'destinations:list' %}" class="text-gold text-decoration-none">Destinations</a></li>
+        <li class="breadcrumb-item active text-white-50" aria-current="page">{{ destination.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <span class="badge bg-warning text-dark mb-2">
+          <i class="{{ destination.category.icon_class }} me-1"></i>{{ destination.category.name }}
+        </span>
+        <h1 class="text-white font-editorial display-5 mb-2">{{ destination.name }}</h1>
+        <p class="text-white-50 mb-3">
+          <i class="fa-solid fa-location-dot text-gold me-1"></i>
+          {{ destination.district.name }} District, {{ destination.district.region.name }}
+          &nbsp;&middot;&nbsp;
+          <i class="fa-solid fa-compass text-gold me-1"></i>
+          {{ destination.latitude }}, {{ destination.longitude }}
+          {% if avg_rating %}
+            &nbsp;&middot;&nbsp;
+            <i class="fa-solid fa-star text-warning me-1"></i>{{ avg_rating|floatformat:1 }} ({{ review_count }} review{{ review_count|pluralize }})
+          {% endif %}
+        </p>
+        <p class="lead text-white mb-0">{{ destination.short_description }}</p>
+      </div>
+      <div class="col-lg-4 text-lg-end">
+        <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'destinations:toggle_favorite' destination.slug %}">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.path }}">
+              <button type="submit" class="btn {% if is_favorite %}btn-saffron{% else %}btn-outline-light{% endif %}">
+                <i class="{% if is_favorite %}fa-solid{% else %}fa-regular{% endif %} fa-heart me-1"></i>
+                {% if is_favorite %}Saved{% else %}Save Favorite{% endif %}
+              </button>
+            </form>
+          {% else %}
+            <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-outline-light">
+              <i class="fa-regular fa-heart me-1"></i>Save Favorite
+            </a>
+          {% endif %}
+          <a href="{% url 'itineraries:planner' %}?add={{ destination.id }}" class="btn btn-saffron">
+            <i class="fa-solid fa-route me-1"></i>Add to Itinerary
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Tabbed Content Section -->
+<section class="py-5">
+  <div class="container">
+    <!-- Interactive Photo Carousel -->
+    {% if destination.cover_image or gallery_images %}
+      <div id="destinationPhotoCarousel" class="carousel slide destination-carousel mb-4" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          {% if destination.cover_image %}
+            <button type="button" data-bs-target="#destinationPhotoCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Cover photo"></button>
+          {% endif %}
+          {% for img in gallery_images %}
+            <button type="button" data-bs-target="#destinationPhotoCarousel" data-bs-slide-to="{% if destination.cover_image %}{{ forloop.counter }}{% else %}{{ forloop.counter0 }}{% endif %}" class="{% if not destination.cover_image and forloop.first %}active{% endif %}" aria-label="Photo {{ forloop.counter }}"></button>
+          {% endfor %}
+        </div>
+
+        <div class="carousel-inner">
+          {% if destination.cover_image %}
+            <div class="carousel-item active">
+              <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }}" class="d-block w-100">
+              <div class="carousel-caption">
+                <span class="badge bg-warning text-dark mb-1">{{ destination.category.name }}</span>
+                <h5 class="text-white font-editorial mb-0">{{ destination.name }} &mdash; {{ destination.district.name }}</h5>
+              </div>
+            </div>
+          {% endif %}
+          {% for img in gallery_images %}
+            <div class="carousel-item {% if not destination.cover_image and forloop.first %}active{% endif %}">
+              <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="d-block w-100">
+              <div class="carousel-caption">
+                <h5 class="text-white font-editorial mb-0">{{ img.caption|default:destination.name }}</h5>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#destinationPhotoCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#destinationPhotoCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+    {% endif %}
+
+    <!-- Quick Highlights Strip -->
+    <div class="destination-highlight-strip p-3 p-md-4 mb-4">
+      <div class="row g-3 text-center text-md-start">
+        <div class="col-6 col-md-3">
+          <div class="small text-muted-editorial"><i class="fa-regular fa-clock text-saffron me-1"></i>Timings</div>
+          <div class="fw-semibold small">{{ destination.display_visiting_hours }}</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="small text-muted-editorial"><i class="fa-solid fa-sun text-saffron me-1"></i>Best Season</div>
+          <div class="fw-semibold small">{{ destination.display_best_season }}</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="small text-muted-editorial"><i class="fa-solid fa-ticket text-saffron me-1"></i>Entry Fee</div>
+          <div class="fw-semibold small">{{ destination.display_entry_fee }}</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="small text-muted-editorial"><i class="fa-solid fa-location-dot text-saffron me-1"></i>Region</div>
+          <div class="fw-semibold small">{{ destination.district.name }}, {{ destination.district.region.name }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topic Navigation Tabs -->
+    <ul class="nav nav-tabs heritage-tabs bg-white px-3 rounded-top border" id="destinationTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-place-btn" data-bs-toggle="tab" data-bs-target="#tab-place" type="button" role="tab">
+          <i class="fa-solid fa-landmark me-2 text-saffron"></i>Place Information
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-gallery-btn" data-bs-toggle="tab" data-bs-target="#tab-gallery" type="button" role="tab">
+          <i class="fa-solid fa-images me-2 text-saffron"></i>Photos &amp; Gallery
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-visitor-btn" data-bs-toggle="tab" data-bs-target="#tab-visitor" type="button" role="tab">
+          <i class="fa-solid fa-circle-info me-2 text-saffron"></i>Visitor Information
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-map-btn" data-bs-toggle="tab" data-bs-target="#tab-map" type="button" role="tab">
+          <i class="fa-solid fa-map-location-dot me-2 text-saffron"></i>Location &amp; Map
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-reviews-btn" data-bs-toggle="tab" data-bs-target="#tab-reviews" type="button" role="tab">
+          <i class="fa-solid fa-star me-2 text-saffron"></i>Reviews ({{ review_count }})
+        </button>
+      </li>
+    </ul>
+
+    <!-- Tab Panels -->
+    <div class="tab-content bg-white p-4 p-md-5 border border-top-0 rounded-bottom shadow-sm" id="destinationTabsContent">
+      <!-- TAB 1: Place Information -->
+      <div class="tab-pane fade show active" id="tab-place" role="tabpanel" aria-labelledby="tab-place-btn">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <h3 class="font-editorial mb-3">Historical Background</h3>
+            <p class="mb-4" style="white-space: pre-line;">{{ destination.historical_background }}</p>
+
+            <h3 class="font-editorial mb-3">Cultural &amp; Architectural Importance</h3>
+            <p class="mb-4" style="white-space: pre-line;">{{ destination.cultural_importance }}</p>
+
+            {% if destination.source_reference %}
+              <div class="small text-muted-editorial border-top pt-3">
+                <i class="fa-solid fa-book me-1 text-gold"></i><strong>Reference / Source:</strong> {{ destination.source_reference }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="col-lg-4">
+            <div class="info-fact-box">
+              <h5 class="font-editorial mb-3">Geographical Profile</h5>
+              <ul class="list-unstyled small d-grid gap-2 mb-0">
+                <li><strong>District:</strong> {{ destination.district.name }}</li>
+                <li><strong>Region:</strong> {{ destination.district.region.name }}</li>
+                <li><strong>Category:</strong> {{ destination.category.name }}</li>
+                <li><strong>Latitude:</strong> {{ destination.latitude }}</li>
+                <li><strong>Longitude:</strong> {{ destination.longitude }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Photos & Gallery -->
+      <div class="tab-pane fade" id="tab-gallery" role="tabpanel" aria-labelledby="tab-gallery-btn">
+        <h3 class="font-editorial mb-3">Photo Gallery — {{ destination.name }}</h3>
+        <div class="row g-3">
+          {% if destination.cover_image %}
+            <div class="col-sm-6 col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }} cover" class="gallery-thumb" loading="lazy">
+                <div class="card-body py-2 px-3">
+                  <small class="text-muted-editorial">{{ destination.name }} — Main View</small>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+          {% for img in gallery_images %}
+            <div class="col-sm-6 col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="gallery-thumb" loading="lazy">
+                <div class="card-body py-2 px-3">
+                  <small class="text-muted-editorial">{{ img.caption|default:img.alt_text }}</small>
+                </div>
+              </div>
+            </div>
+          {% empty %}
+            {% if not destination.cover_image %}
+              <div class="col-12">
+                <div class="alert alert-light border text-center mb-0">
+                  No photographs uploaded for this destination yet. Administrators can upload images via the Dashboard.
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- TAB 3: Visitor Information -->
+      <div class="tab-pane fade" id="tab-visitor" role="tabpanel" aria-labelledby="tab-visitor-btn">
+        <h3 class="font-editorial mb-4">Practical Visitor Information</h3>
+        <div class="row g-3 mb-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="info-fact-box">
+              <div class="small text-muted-editorial mb-1"><i class="fa-regular fa-clock text-saffron me-1"></i>Visiting Hours</div>
+              <div class="fw-semibold">{{ destination.display_visiting_hours }}</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="info-fact-box">
+              <div class="small text-muted-editorial mb-1"><i class="fa-solid fa-ticket text-saffron me-1"></i>Entry Fees</div>
+              <div class="fw-semibold">{{ destination.display_entry_fee }}</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="info-fact-box">
+              <div class="small text-muted-editorial mb-1"><i class="fa-solid fa-sun text-saffron me-1"></i>Best Season</div>
+              <div class="fw-semibold">{{ destination.display_best_season }}</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="info-fact-box">
+              <div class="small text-muted-editorial mb-1"><i class="fa-solid fa-wheelchair text-saffron me-1"></i>Accessibility</div>
+              <div class="fw-semibold small">{{ destination.display_accessibility }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <h5 class="font-editorial mb-2">Travel Tips</h5>
+            <p class="text-muted-editorial">{{ destination.travel_tips|default:"Information not available" }}</p>
+          </div>
+          <div class="col-md-6">
+            <h5 class="font-editorial mb-2">Nearby Attractions</h5>
+            <p class="text-muted-editorial">{{ destination.nearby_attractions|default:"Information not available" }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Location & Map -->
+      <div class="tab-pane fade" id="tab-map" role="tabpanel" aria-labelledby="tab-map-btn">
+        <h3 class="font-editorial mb-3">Geographical Location</h3>
+        <p class="small text-muted-editorial mb-3">
+          Coordinates: <strong>{{ destination.latitude }}, {{ destination.longitude }}</strong> &middot;
+          {{ destination.district.name }}, {{ destination.district.region.name }}
+        </p>
+        <div id="detailMap" class="map-container-sm"></div>
+      </div>
+
+      <!-- TAB 5: Reviews & Feedback -->
+      <div class="tab-pane fade" id="tab-reviews" role="tabpanel" aria-labelledby="tab-reviews-btn">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <h3 class="font-editorial mb-3">Visitor Reviews</h3>
+            {% for review in approved_reviews %}
+              <div class="border rounded-3 p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong>{{ review.user.username }}</strong>
+                  <span class="text-warning small">
+                    {% for i in "12345" %}
+                      {% if forloop.counter <= review.rating %}
+                        <i class="fa-solid fa-star"></i>
+                      {% else %}
+                        <i class="fa-regular fa-star"></i>
+                      {% endif %}
+                    {% endfor %}
+                  </span>
+                </div>
+                {% if review.title %}<h6 class="fw-semibold mb-1">{{ review.title }}</h6>{% endif %}
+                <p class="small text-muted-editorial mb-1">{{ review.comment }}</p>
+                <small class="text-muted-editorial">{{ review.created_at|date:"M d, Y" }}</small>
+              </div>
+            {% empty %}
+              <p class="text-muted-editorial">No approved reviews yet. Be the first traveler to share your experience.</p>
+            {% endfor %}
+          </div>
+
+          <div class="col-lg-5">
+            <div class="bg-ivory p-4 rounded-3 border">
+              <h5 class="font-editorial mb-3">
+                {% if user_review %}Update Your Review{% else %}Write a Review{% endif %}
+              </h5>
+              {% if user.is_authenticated %}
+                <form method="post" action="{% url 'reviews:submit' destination.slug %}">
+                  {% csrf_token %}
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Rating</label>
+                    {{ review_form.rating }}
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Title</label>
+                    {{ review_form.title }}
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Your Experience</label>
+                    {{ review_form.comment }}
+                  </div>
+                  <button type="submit" class="btn btn-saffron w-100">Submit for Moderation</button>
+                </form>
+                {% if user_review %}
+                  <form method="post" action="{% url 'reviews:delete' user_review.pk %}" class="mt-2">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete My Review</button>
+                  </form>
+                {% endif %}
+              {% else %}
+                <p class="small text-muted-editorial mb-3">Please sign in to submit a rating and review.</p>
+                <a href="{% url 'accounts:login' %}?next={{ request.path }}" class="btn btn-saffron w-100">Sign In to Review</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Destinations -->
+    {% if related_destinations %}
+      <div class="mt-5">
+        <h3 class="font-editorial mb-4">Nearby &amp; Related Heritage Sites</h3>
+        <div class="row g-4">
+          {% for destination in related_destinations %}
+            <div class="col-md-4">
+              {% include 'includes/destination_card.html' %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  let detailMap = null;
+  const initDetailMap = () => {
+    if (detailMap) {
+      detailMap.invalidateSize();
+      return;
+    }
+    const lat = parseFloat("{{ destination.latitude }}");
+    const lng = parseFloat("{{ destination.longitude }}");
+    detailMap = L.map('detailMap').setView([lat, lng], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(detailMap);
+    L.marker([lat, lng]).addTo(detailMap)
+      .bindPopup("<strong>{{ destination.name|escapejs }}</strong><br>{{ destination.district.name|escapejs }}")
+      .openPopup();
+  };
+
+  const mapTabBtn = document.getElementById('tab-map-btn');
+  if (mapTabBtn) {
+    mapTabBtn.addEventListener('shown.bs.tab', initDetailMap);
+  }
+});
+</script>
+{% endblock %}

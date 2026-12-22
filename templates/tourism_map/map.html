@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Interactive Tourism Map — Maharashtra Heritage Explorer{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+{% endblock %}
+
+{% block content %}
+<section class="py-4 bg-indigo text-white">
+  <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div>
+      <span class="hero-eyebrow mb-1">Geospatial Explorer</span>
+      <h1 class="text-white font-editorial mb-1">Interactive Maharashtra Heritage Map</h1>
+      <p class="small text-white-50 mb-0">Browse destinations with verified coordinates, filter by region or category, or switch to list mode.</p>
+    </div>
+    <button id="locateMeBtn" type="button" class="btn btn-saffron">
+      <i class="fa-solid fa-location-crosshairs me-2"></i>Discover Near Me
+    </button>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="container">
+    <!-- Controls -->
+    <div class="bg-white p-3 rounded-3 border shadow-sm mb-3">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-4">
+          <select id="mapCategoryFilter" class="form-select">
+            <option value="">All Categories</option>
+            {% for cat in categories %}
+              <option value="{{ cat.slug }}">{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <select id="mapRegionFilter" class="form-select">
+            <option value="">All Regions</option>
+            {% for reg in regions %}
+              <option value="{{ reg.slug }}">{{ reg.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4 d-flex justify-content-md-end align-items-center gap-3">
+          <span id="mapResultCount" class="small text-muted-editorial">Loading...</span>
+          <ul class="nav nav-pills" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active btn-sm" data-bs-toggle="pill" data-bs-target="#mapViewPane" type="button">
+                <i class="fa-solid fa-map me-1"></i>Map
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link btn-sm" data-bs-toggle="pill" data-bs-target="#listViewPane" type="button">
+                <i class="fa-solid fa-list me-1"></i>List
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="mapViewPane">
+        <div id="maharashtraMap" class="map-container-lg shadow-sm"></div>
+      </div>
+      <div class="tab-pane fade" id="listViewPane">
+        <div id="mapListContainer" class="row g-4"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'js/map.js' %}"></script>
+{% endblock %}

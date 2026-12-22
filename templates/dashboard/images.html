@@ -1,0 +1,41 @@
+{% extends 'dashboard/base_dashboard.html' %}
+
+{% block dashboard_content %}
+<h2 class="font-editorial mb-4">Gallery Image Management</h2>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="kpi-card">
+      <h5 class="font-editorial mb-3">Upload Gallery Photo</h5>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">{{ field.label }}</label>
+            {{ field }}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-saffron w-100">Upload Image</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="row g-3">
+      {% for img in images %}
+        <div class="col-sm-6 col-md-4">
+          <div class="kpi-card p-2">
+            <img src="{{ img.image.url }}" alt="{{ img.alt_text }}" class="gallery-thumb mb-2">
+            <div class="small fw-semibold">{{ img.destination.name }}</div>
+            <div class="small text-muted-editorial mb-2">{{ img.caption|default:img.alt_text }}</div>
+            <form method="post" action="{% url 'dashboard:image_delete' img.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-danger w-100">Remove</button>
+            </form>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12"><div class="kpi-card text-center text-muted-editorial">No gallery images uploaded yet.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}
