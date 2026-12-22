@@ -1,71 +1,148 @@
 # Maharashtra Heritage Explorer
+
 **Tagline:** *Discover Maharashtra. Explore Its Heritage.*
 
-A full-stack, database-driven cultural heritage and tourism web application built with **Python Django**, **Bootstrap 5**, **SQLite**, **Leaflet.js + OpenStreetMap**, **Chart.js**, and **Font Awesome 6**.
+**Maharashtra Heritage Explorer** is a full-stack, database-driven tourism and cultural heritage web platform built with **Python Django** for a college-level technical project competition. It centralizes historical documentation, verified geographical coordinates, real-life destination photography, interactive mapping, and multi-day itinerary planning across Maharashtra.
 
 ---
 
-## Key Features
-1. **Editorial Landing Page & Destination Discovery** — Hero search, category tiles, featured & popular destinations, region/category filtering, and pagination.
-2. **Tabbed Heritage Explorer (`Destination Detail`)** — Organized into dedicated topic tabs:
-   - *Place Information* (Historical background, cultural importance, coordinates, source reference)
-   - *Photos & Gallery* (Cover image + uploaded gallery images)
-   - *Visitor Information* (Hours, entry fees, accessibility, best season, travel tips, nearby attractions — displaying `"Information not available"` where unverified)
-   - *Location & Map* (Embedded Leaflet.js map)
-   - *Reviews & Feedback* (Approved visitor reviews & authenticated submission)
-3. **Interactive Tourism Map** — Full-page Leaflet.js + OpenStreetMap explorer with category/region filters, map/list toggle, and optional browser geolocation.
-4. **Smart Itinerary Planner** — Multi-day trip builder with day-wise stop assignment, reordering, approximate straight-line (Haversine) distance calculation, and authenticated save/edit/delete.
-5. **Culture & Heritage Hub** — Categorized articles on Maratha history, rock-cut architecture, festivals, and conservation.
-6. **User Accounts & Profile** — Registration, login/logout, saved favorites, saved itineraries, and review history.
-7. **Staff-Only Administration Dashboard** — Separate dashboard UI with KPI cards, Chart.js analytics, full CRUD for destinations, categories, gallery images, articles, and visitor resources, plus review moderation.
-8. **Visitor Information & Resources** — Tabbed guide for travel guidelines, monsoon safety, transport, official links, verified emergency contacts, and FAQs.
+## 1. Project Mission & Objectives
+- **Centralize Tourism Information:** Bring scattered historical, cultural, and practical visitor data into one structured platform.
+- **Showcase Living & Built Heritage:** Highlight Maharashtra's hill forts, sea forts, UNESCO rock-cut caves, temples, hill stations, wildlife sanctuaries, and cultural precincts.
+- **Interactive Discovery & Planning:** Enable users to explore destinations on an interactive map and organize multi-day trips with approximate distance and entry-cost estimates.
+- **Curated Administration:** Provide staff administrators with a dedicated analytics dashboard and full CRUD + review moderation tools.
 
 ---
 
-## Windows Local Setup
+## 2. Software, Frameworks & Libraries Used
+
+### Backend & Python Packages (`requirements.txt`)
+| Software / Package | Version | Purpose |
+|---|---|---|
+| **Python** | 3.12.7 | Core runtime |
+| **Django** | 5.1.15 | MVT web framework, ORM, authentication, forms, admin |
+| **Pillow** | 13.0.0 | Image upload handling (`ImageField`) |
+| **python-dotenv** | 1.2.4 | Environment variable loading from `.env` |
+| **SQLite 3** | Built-in | Relational database (`db.sqlite3`) |
+
+### Frontend & External Libraries (CDN / Static)
+| Software / Library | Version | Purpose |
+|---|---|---|
+| **HTML5 & CSS3** | — | Semantic structure & custom editorial Design System (`static/css/main.css`) |
+| **Bootstrap** | 5.3.3 | Responsive grid, carousels, tabs, accordions, forms, modals |
+| **Vanilla JavaScript (ES6)** | — | Hover card carousels, itinerary builder, map & chart initialization |
+| **Leaflet.js** | 1.9.4 | Interactive geographical maps, custom popups, route polylines, geolocation |
+| **OpenStreetMap & CARTO Voyager** | — | Map tile layers (with automatic fallback on tile error) |
+| **Chart.js** | 4.4.3 | Admin dashboard bar & doughnut analytics charts |
+| **Font Awesome** | 6.5.2 | Consistent UI & category iconography |
+| **Google Fonts** | — | `Playfair Display` (headings) and `Inter` (body & UI) |
+
+---
+
+## 3. Modular Django Architecture
+
+```text
+e:\Project\
+├── config/                     # Project settings, root URLs, WSGI/ASGI
+├── accounts/                   # Registration, login/logout, UserProfile, My Favorites
+├── destinations/               # Regions, Districts, Categories, Destinations, Gallery Images, Favorites
+├── heritage/                   # Culture & Heritage Hub articles and references
+├── itineraries/                # Smart Itinerary Planner (TravelItinerary, ItineraryDay, ItineraryStop)
+├── tourism_map/                # Interactive Leaflet.js map view & JSON geo-API (/map/api/destinations/)
+├── reviews/                    # Star ratings, written reviews & moderation workflow
+├── dashboard/                  # Staff-only Admin Dashboard (Chart.js analytics, CRUD, moderation)
+├── resources/                  # Travel guidelines, safety, transport, emergency contacts, FAQs
+├── templates/                  # Shared public templates & separate dashboard templates
+├── static/                     # Custom CSS, vanilla JS (main.js, map.js, itinerary.js), hero image
+├── media/                      # Uploaded destination covers & gallery photographs (gitignored)
+├── manage.py
+└── requirements.txt
+```
+
+---
+
+## 4. Key Implemented Features
+
+1. **Editorial Landing Page & Destination Discovery (`/`, `/destinations/`)**
+   - Hero section (*"Discover the Soul of Maharashtra."*) with integrated search by keyword, region, and category.
+   - **23 Maharashtra destinations** across **9 categories** (*Historical Forts*, *Ancient Caves*, *Temples and Religious Sites*, *Museums and Monuments*, *Beaches and Coastal Attractions*, *Nature and Wildlife*, *Cultural Heritage*, *Hill Stations and Scenic Plateaus*, *Waterfalls and Lakes*) and **5 regions** (*Western Maharashtra*, *Konkan*, *Marathwada*, *Vidarbha*, *Khandesh*).
+   - Interactive destination cards with **hover-activated photo carousels** and slide indicators.
+
+2. **Tabbed Heritage Explorer (`/destinations/<slug>/`)**
+   - Top **Bootstrap 5 photo carousel** showcasing real-life Wikimedia Commons photographs (7–8+ photos per site) and a quick-highlights strip.
+   - Organized topic tabs: **Place Information**, **Photos & Gallery**, **Visitor Information** (opening/closing timings, entry fees, accessibility, best season, travel tips, nearby attractions), **Location & Map**, and **Reviews**.
+   - **Save Favorite** toggle and **Add to Itinerary** button (pre-loads the destination into Day 1 of the planner).
+
+3. **Interactive Tourism Map (`/map/`)**
+   - Full-page Leaflet.js map with category and region filters, synchronized Map/List view toggle, destination popups, and browser geolocation (*Discover Near Me*).
+
+4. **Smart Itinerary Planner (`/itineraries/planner/`)**
+   - Multi-day trip builder allowing users to add destinations, assign days, reorder stops, calculate approximate straight-line (**Haversine**) inter-stop distances, estimate entry costs, and save/edit/delete itineraries when signed in.
+
+5. **Culture & Heritage Hub (`/heritage/`)**
+   - Categorized editorial articles on Maratha history, rock-cut architecture, festivals, and heritage conservation with reading time and references.
+
+6. **Visitor Information & Resources (`/resources/`)**
+   - Tabbed guide covering travel guidelines, monsoon safety advisories, responsible tourism, MSRTC/rail transport, MTDC accommodation, official links, verified emergency helplines (`112`, `1800-11-1363`), and FAQs.
+
+7. **User Authentication & Profile (`/accounts/profile/`)**
+   - User registration, login/logout, editable profile, **My Favorites** tab, saved itineraries, and review status tracking.
+
+8. **Staff-Only Administration Dashboard (`/dashboard/`)**
+   - Protected by staff permissions (`403 Forbidden` for non-staff).
+   - KPI cards, Chart.js analytics (*Destinations by Category* and *Destinations by Region*), full CRUD for destinations, categories, gallery images, cultural articles, and visitor resources, plus review moderation (`pending` / `approved` / `rejected`).
+
+---
+
+## 5. Windows Local Setup
 
 ```powershell
-# 1. Navigate to project root
-cd e:\Project
+# 1. Clone the repository
+git clone https://github.com/sidd1711/Maharashtra_Heritage_Explorer.git
+cd Maharashtra_Heritage_Explorer
 
-# 2. Activate virtual environment (already created)
+# 2. Create and activate a virtual environment
+python -m venv venv
 .\venv\Scripts\Activate.ps1
 
-# 3. Install dependencies (if setting up fresh)
+# 3. Install dependencies
 pip install -r requirements.txt
 
 # 4. Configure environment variables
 copy .env.example .env
 
-# 5. Run migrations & seed demonstration data
+# 5. Apply migrations and seed sample destinations, articles & resources
 python manage.py migrate
 python manage.py seed_data
 
-# 6. Start the development server
+# 6. Start the local development server
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/` in your browser.
+Open **http://127.0.0.1:8000/** in your browser.
 
-### Demo Admin Credentials (from `seed_data`)
+### Demo Admin Credentials (created by `seed_data`)
 - **Username:** `admin`
 - **Password:** `Admin@12345`
-- **Staff Dashboard URL:** `http://127.0.0.1:8000/dashboard/`
+- **Admin Dashboard:** `http://127.0.0.1:8000/dashboard/`
 
 ---
 
-## Running Automated Tests
+## 6. Running Automated Tests
 
 ```powershell
 python manage.py test -v 2
 ```
 
+Verified **13 automated tests** covering authentication, destination discovery, favorites, Haversine distance & itinerary persistence, review moderation, map JSON API, and staff-only dashboard access control.
+
 ---
 
-## Project Documentation
-- [PRD.md](PRD.md)
-- [Architecture.md](Architecture.md)
-- [Database_Design.md](Database_Design.md)
-- [Design_System.md](Design_System.md)
-- [Development_Plan.md](Development_Plan.md)
-- [CHANGELOG.md](CHANGELOG.md)
+## 7. Project Documentation
+- [PRD.md](PRD.md) — Product requirements & module specifications
+- [Architecture.md](Architecture.md) — System & Django MVT architecture
+- [Database_Design.md](Database_Design.md) — Normalized schema & relationships
+- [Design_System.md](Design_System.md) — Color palette, typography & UI standards
+- [Development_Plan.md](Development_Plan.md) — Phase-wise development roadmap
+- [CHANGELOG.md](CHANGELOG.md) — Version history
+- [Prompts.md](Prompts.md) — Complete log of development prompts & changes
