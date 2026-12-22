@@ -78,13 +78,13 @@
             {% endfor %}
           </div>
 
-          <div class="tab-pane fade" id="prof-rev">
+          <div class="tab-pane fade" id="prof-rev" role="tabpanel">
             {% for rev in user_reviews %}
               <div class="border-bottom py-2">
                 <div class="d-flex justify-content-between">
-                  <a href="{{ rev.destination.get_absolute_url }}" class="fw-bold text-indigo text-decoration-none">{{ rev.destination.name }}</a>
+                  <a href="{{ rev.destination_url }}" class="fw-bold text-indigo text-decoration-none">{{ rev.destination_name }}</a>
                   <span class="badge {% if rev.status == 'approved' %}bg-success{% elif rev.status == 'rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">
-                    {{ rev.get_status_display }}
+                    {{ rev.status_display }}
                   </span>
                 </div>
                 <div class="small text-muted-editorial">{{ rev.rating }}/5 &mdash; {{ rev.comment|truncatechars:120 }}</div>

@@ -119,7 +119,21 @@ def profile_view(request):
         favorite_destinations = [fav.destination for fav in favorites]
 
     itineraries = TravelItinerary.objects.filter(user=request.user)
-    reviews = DestinationReview.objects.filter(user=request.user).select_related('destination')
+    if getattr(settings, 'IS_VERCEL', False):
+        user_reviews = request.session.get('user_reviews', [])
+    else:
+        db_reviews = DestinationReview.objects.filter(user=request.user).select_related('destination')
+        user_reviews = [
+            {
+                'destination_name': rev.destination.name,
+                'destination_url': rev.destination.get_absolute_url(),
+                'rating': rev.rating,
+                'comment': rev.comment,
+                'status': rev.status,
+                'status_display': rev.get_status_display(),
+            }
+            for rev in db_reviews
+        ]
 
     return render(
         request,
@@ -128,6 +142,6 @@ def profile_view(request):
             'form': form,
             'favorite_destinations': favorite_destinations,
             'itineraries': itineraries,
-            'user_reviews': reviews,
+            'user_reviews': user_reviews,
         },
     )
