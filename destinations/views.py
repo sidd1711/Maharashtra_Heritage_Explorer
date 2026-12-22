@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -123,9 +124,12 @@ def destination_detail_view(request, slug):
     user_review = None
     review_form = None
     if request.user.is_authenticated:
-        is_favorite = Favorite.objects.filter(
-            user=request.user, destination=destination
-        ).exists()
+        if getattr(settings, 'IS_VERCEL', False):
+            is_favorite = destination.id in request.session.get('favorites', [])
+        else:
+            is_favorite = Favorite.objects.filter(
+                user=request.user, destination=destination
+            ).exists()
         user_review = DestinationReview.objects.filter(
             user=request.user, destination=destination
         ).first()
@@ -164,14 +168,25 @@ def toggle_favorite_view(request, slug):
         return redirect(destination.get_absolute_url())
 
     try:
-        fav, created = Favorite.objects.get_or_create(
-            user=request.user, destination=destination
-        )
-        if not created:
-            fav.delete()
-            messages.info(request, f'Removed "{destination.name}" from your saved destinations.')
+        if getattr(settings, 'IS_VERCEL', False):
+            fav_ids = list(request.session.get('favorites', []))
+            if destination.id in fav_ids:
+                fav_ids.remove(destination.id)
+                messages.info(request, f'Removed "{destination.name}" from your saved destinations.')
+            else:
+                fav_ids.append(destination.id)
+                messages.success(request, f'Saved "{destination.name}" to your favorites.')
+            request.session['favorites'] = fav_ids
+            request.session.modified = True
         else:
-            messages.success(request, f'Saved "{destination.name}" to your favorites.')
+            fav, created = Favorite.objects.get_or_create(
+                user=request.user, destination=destination
+            )
+            if not created:
+                fav.delete()
+                messages.info(request, f'Removed "{destination.name}" from your saved destinations.')
+            else:
+                messages.success(request, f'Saved "{destination.name}" to your favorites.')
     except IntegrityError:
         messages.success(request, f'Saved "{destination.name}" to your favorites.')
 

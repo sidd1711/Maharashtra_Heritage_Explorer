@@ -1,11 +1,12 @@
 import logging
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
 from django.core.cache import cache
 from django.shortcuts import redirect, render
-from destinations.models import Favorite
+from destinations.models import Destination, Favorite
 from itineraries.models import TravelItinerary
 from reviews.models import DestinationReview
 from .forms import UserProfileForm, UserRegistrationForm
@@ -100,13 +101,23 @@ def profile_view(request):
     else:
         form = UserProfileForm(instance=profile, user=request.user)
 
-    favorites = (
-        Favorite.objects.filter(user=request.user)
-        .select_related(
-            'destination', 'destination__category', 'destination__district', 'destination__district__region'
+    if getattr(settings, 'IS_VERCEL', False):
+        fav_ids = request.session.get('favorites', [])
+        favorite_destinations = list(
+            Destination.objects.filter(id__in=fav_ids)
+            .select_related('category', 'district', 'district__region')
+            .prefetch_related('images')
         )
-        .prefetch_related('destination__images')
-    )
+    else:
+        favorites = (
+            Favorite.objects.filter(user=request.user)
+            .select_related(
+                'destination', 'destination__category', 'destination__district', 'destination__district__region'
+            )
+            .prefetch_related('destination__images')
+        )
+        favorite_destinations = [fav.destination for fav in favorites]
+
     itineraries = TravelItinerary.objects.filter(user=request.user)
     reviews = DestinationReview.objects.filter(user=request.user).select_related('destination')
 
@@ -115,7 +126,7 @@ def profile_view(request):
         'accounts/profile.html',
         {
             'form': form,
-            'favorites': favorites,
+            'favorite_destinations': favorite_destinations,
             'itineraries': itineraries,
             'user_reviews': reviews,
         },
