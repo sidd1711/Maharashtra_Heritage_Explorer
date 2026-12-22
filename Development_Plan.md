@@ -23,7 +23,7 @@
 - [x] Implement models & migrations for `destinations` (`Region`, `District`, `DestinationCategory`, `Destination`, `DestinationImage`, `Favorite`) and `heritage` (`HeritageArticle`).
 - [x] Build destination listing (search, region/category filters, pagination) and tabbed destination detail pages (with Bootstrap 5 photo carousel).
 - [x] Build Culture & Heritage Hub article list and detail views.
-- [x] Populate 23 authentic Wikipedia-sourced Maharashtra destinations across 9 categories & 5 regions, with 154 real Wikimedia Commons gallery photos, timings, and entry fees.
+- [x] Populate 30 authentic Wikipedia-sourced Maharashtra destinations across 9 categories, 13 districts & 5 regions, with 196 real Wikimedia Commons gallery photos, timings, and entry fees.
 
 ## Phase 5: Interactive Features
 - [x] Integrate Leaflet.js + OpenStreetMap in `tourism_map` (markers, popups, map/list toggle, geolocation, CARTO fallback).
@@ -36,8 +36,9 @@
 - [x] Build `dashboard` (staff-only KPIs, Chart.js analytics, full CRUD for all models, review moderation).
 
 ## Phase 7: Testing & Refinement
-- [x] Write unit and integration tests across apps (`accounts`, `destinations`, `itineraries`, `reviews`, `dashboard`, `tourism_map`).
-- [x] Run `python manage.py test -v 2` (13/13 tests passing) and `python manage.py check` (0 issues).
+- [x] Write unit, integration, and security tests across apps (`accounts`, `config`, `destinations`, `itineraries`, `reviews`, `dashboard`, `tourism_map`).
+- [x] Run `python manage.py test -v 2` (17/17 tests passing) and `python manage.py check` (0 issues).
+- [x] Implement production security hardening (CSP, HSTS, login rate limiting, upload validation, open-redirect guard, custom `403`/`404`/`500` templates).
 - [x] Verify all 16 public and authenticated/staff routes return `200 OK` and all media assets exist.
 
 ## Phase 8: Competition & GitHub Preparation

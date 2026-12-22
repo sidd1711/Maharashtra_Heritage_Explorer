@@ -137,3 +137,33 @@ This document records all major prompts and corresponding architectural, functio
 
 **Changes Implemented:**
 - Created this [Prompts.md](Prompts.md) file documenting the full prompt and change history.
+
+---
+
+## 13. Search, Category & Favorite Button Overlay Fix
+**Prompt Summary:**
+- *"the destination search buton is not working and the category button is also not working and the favourite button is not working"*
+
+**Changes Implemented:**
+- Diagnosed and fixed `.heritage-card` missing `position: relative;` in [main.css](static/css/main.css), which had allowed Bootstrap `.stretched-link::after` overlays to cover buttons above the card grid.
+- Added `onchange="this.form.submit()"` on Category/Region/Sort filters in [list.html](templates/destinations/list.html) and made category badges clickable in [detail.html](templates/destinations/detail.html).
+
+---
+
+## 14. Production Security Hardening
+**Prompt Summary:**
+- *"add all the security features and security systems"*
+
+**Changes Implemented:**
+- Created [config/middleware.py](config/middleware.py) (`CSP`, `Permissions-Policy`) and [config/validators.py](config/validators.py) (Pillow image verification, allowed extensions, 5 MB cap).
+- Hardened [config/settings.py](config/settings.py) (`HttpOnly`/`SameSite` cookies, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `CSRF_TRUSTED_ORIGINS`, automatic HTTPS/HSTS when `DEBUG=False`, `logs/security.log`).
+- Added 5-attempt login brute-force rate limiting in [accounts/views.py](accounts/views.py), open-redirect validation in [destinations/views.py](destinations/views.py), custom `403`/`404`/`500` templates, and [config/tests_security.py](config/tests_security.py) (17/17 tests passing).
+
+---
+
+## 15. Natural Wonders & Waterfalls Expansion
+**Prompt Summary:**
+- *"ok all set now add some natural places like waterfall like kaluwaterfall with proper information and photos like these more locations add more"*
+
+**Changes Implemented:**
+- Added **Kalu Waterfall**, **Thoseghar Waterfalls**, **Randha Falls**, **Lingmala Waterfall**, **Amboli Waterfall**, **Vajrai Waterfall**, and **Sanjay Gandhi National Park** (total **30 destinations**, **13 districts**, **196 gallery photos**) with real Wikimedia Commons & Wikipedia photography and verified test coverage.

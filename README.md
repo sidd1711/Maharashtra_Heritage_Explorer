@@ -43,7 +43,10 @@
 
 ```text
 e:\Project\
-├── config/                     # Project settings, root URLs, WSGI/ASGI
+├── config/                     # Project settings, root URLs, WSGI/ASGI, security middleware & validators
+│   ├── middleware.py           # Content-Security-Policy & Permissions-Policy headers
+│   ├── validators.py           # Uploaded image extension, 5 MB size & Pillow integrity checks
+│   └── tests_security.py       # Automated security hardening tests
 ├── accounts/                   # Registration, login/logout, UserProfile, My Favorites
 ├── destinations/               # Regions, Districts, Categories, Destinations, Gallery Images, Favorites
 ├── heritage/                   # Culture & Heritage Hub articles and references
@@ -65,11 +68,11 @@ e:\Project\
 
 1. **Editorial Landing Page & Destination Discovery (`/`, `/destinations/`)**
    - Hero section (*"Discover the Soul of Maharashtra."*) with integrated search by keyword, region, and category.
-   - **23 Maharashtra destinations** across **9 categories** (*Historical Forts*, *Ancient Caves*, *Temples and Religious Sites*, *Museums and Monuments*, *Beaches and Coastal Attractions*, *Nature and Wildlife*, *Cultural Heritage*, *Hill Stations and Scenic Plateaus*, *Waterfalls and Lakes*) and **5 regions** (*Western Maharashtra*, *Konkan*, *Marathwada*, *Vidarbha*, *Khandesh*).
+   - **30 Maharashtra destinations** across **9 categories** (*Historical Forts*, *Ancient Caves*, *Temples and Religious Sites*, *Museums and Monuments*, *Beaches and Coastal Attractions*, *Nature and Wildlife*, *Cultural Heritage*, *Hill Stations and Scenic Plateaus*, *Waterfalls and Lakes*), **13 districts**, and **5 regions** (*Western Maharashtra*, *Konkan*, *Marathwada*, *Vidarbha*, *Khandesh*).
    - Interactive destination cards with **hover-activated photo carousels** and slide indicators.
 
 2. **Tabbed Heritage Explorer (`/destinations/<slug>/`)**
-   - Top **Bootstrap 5 photo carousel** showcasing real-life Wikimedia Commons photographs (7–8+ photos per site) and a quick-highlights strip.
+   - Top **Bootstrap 5 photo carousel** showcasing real-life Wikimedia Commons & Wikipedia photographs (**196 gallery photos** + 30 verified covers) and a quick-highlights strip.
    - Organized topic tabs: **Place Information**, **Photos & Gallery**, **Visitor Information** (opening/closing timings, entry fees, accessibility, best season, travel tips, nearby attractions), **Location & Map**, and **Reviews**.
    - **Save Favorite** toggle and **Add to Itinerary** button (pre-loads the destination into Day 1 of the planner).
 
@@ -91,6 +94,11 @@ e:\Project\
 8. **Staff-Only Administration Dashboard (`/dashboard/`)**
    - Protected by staff permissions (`403 Forbidden` for non-staff).
    - KPI cards, Chart.js analytics (*Destinations by Category* and *Destinations by Region*), full CRUD for destinations, categories, gallery images, cultural articles, and visitor resources, plus review moderation (`pending` / `approved` / `rejected`).
+
+9. **Security & Hardening Systems**
+   - `SecurityHeadersMiddleware` enforcing Content-Security-Policy (`CSP`), `Permissions-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and `Referrer-Policy: strict-origin-when-cross-origin`.
+   - Brute-force login rate limiting (locks after 5 failed attempts for 5 minutes with HTTP `429`) and security event logging (`logs/security.log`).
+   - Pillow-backed image upload validation (`.jpg`/`.jpeg`/`.png`/`.webp`, 5 MB max), open-redirect validation (`url_has_allowed_host_and_scheme`), `HttpOnly`/`SameSite` cookies, custom `403`/`404`/`500` pages, and automatic HTTPS/HSTS when `DEBUG=False`.
 
 ---
 
@@ -134,7 +142,7 @@ Open **http://127.0.0.1:8000/** in your browser.
 python manage.py test -v 2
 ```
 
-Verified **13 automated tests** covering authentication, destination discovery, favorites, Haversine distance & itinerary persistence, review moderation, map JSON API, and staff-only dashboard access control.
+Verified **17 automated tests** covering authentication, destination discovery, favorites, Haversine distance & itinerary persistence, review moderation, map JSON API, staff-only dashboard access control, and security hardening (CSP headers, login rate limiting, open-redirect blocking, upload validation).
 
 ---
 

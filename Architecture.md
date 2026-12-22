@@ -32,12 +32,15 @@ The application follows **Django's MVT (Model–View–Template)** architecture 
 
 ```text
 e:\Project\
-├── config/                     # Project configuration (settings, root urls, wsgi/asgi)
+├── config/                     # Project configuration (settings, root urls, wsgi/asgi, security)
 │   ├── __init__.py
 │   ├── settings.py
 │   ├── urls.py
 │   ├── wsgi.py
-│   └── asgi.py
+│   ├── asgi.py
+│   ├── middleware.py           # CSP & Permissions-Policy security headers
+│   ├── validators.py           # Image upload validation (extension, size, Pillow verify)
+│   └── tests_security.py       # Security hardening tests
 ├── accounts/                   # Authentication, registration, UserProfile, saved items
 ├── destinations/               # Regions, Districts, Categories, Destinations, Images
 ├── heritage/                   # Culture & Heritage Hub articles and references
@@ -48,6 +51,7 @@ e:\Project\
 ├── resources/                  # Visitor info, safety, transport, emergency contacts, FAQs
 ├── templates/                  # Shared & app templates
 │   ├── base.html
+│   ├── 403.html / 404.html / 500.html # Branded error templates
 │   ├── includes/               # Navbar, footer, destination_card, pagination, alerts
 │   ├── home.html
 │   ├── accounts/
@@ -62,12 +66,12 @@ e:\Project\
 │   ├── css/
 │   │   └── main.css            # Design system tokens, typography, editorial styles
 │   ├── js/
-│   │   ├── main.js
-│   │   ├── map.js              # Leaflet map & geolocation logic
-│   │   ├── itinerary.js        # Itinerary builder & Haversine distance calculator
-│   │   └── dashboard_charts.js # Chart.js initialization
-│   └── images/                 # Local hero/category/brand fallback assets
-├── media/                      # User & admin uploaded destination/article images
+│   │   ├── main.js             # Newsletter & hover card carousel logic
+│   │   ├── map.js              # Leaflet map, CARTO fallback & geolocation logic
+│   │   └── itinerary.js        # Itinerary builder & Haversine distance calculator
+│   └── images/                 # Local hero/brand assets
+├── media/                      # Uploaded destination & article images
+├── logs/                       # Security audit logs (gitignored)
 ├── manage.py
 ├── requirements.txt
 ├── .env.example
@@ -78,7 +82,8 @@ e:\Project\
 ├── Architecture.md
 ├── Database_Design.md
 ├── Design_System.md
-└── Development_Plan.md
+├── Development_Plan.md
+└── Prompts.md
 ```
 
 ---
@@ -97,7 +102,11 @@ e:\Project\
 ---
 
 ## 5. Security & Configuration Strategy
-- All sensitive settings (`SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`) loaded from environment variables via `.env` with `.env.example` documented.
-- CSRF tokens required on all POST forms and fetch/AJAX mutations.
-- Uploaded images validated for file extension and size; stored under `MEDIA_ROOT`.
-- Public users never see `dashboard` routes or unapproved reviews.
+- All sensitive settings (`SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `SECURE_SSL_REDIRECT`) loaded from environment variables via `.env` with `.env.example` documented.
+- CSRF tokens required on all POST forms; `SESSION_COOKIE_HTTPONLY`, `CSRF_COOKIE_HTTPONLY`, and `SameSite='Lax'` enforced.
+- `SecurityHeadersMiddleware` applies `Content-Security-Policy` and `Permissions-Policy`, paired with `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`.
+- Login brute-force protection (`HeritageLoginView`) limits failed attempts to 5 per 5 minutes (HTTP `429`) and logs security events to `logs/security.log`.
+- Uploaded images validated via `validate_image_file` (extension, 5 MB limit, and Pillow image verification); stored under `MEDIA_ROOT`.
+- Safe redirect checks (`url_has_allowed_host_and_scheme`) prevent open-redirect vulnerabilities.
+- Production HTTPS/HSTS settings activate automatically when `DEBUG=False`.
+- Public users never see `dashboard` routes (`403`) or unapproved reviews.

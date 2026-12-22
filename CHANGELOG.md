@@ -1,6 +1,14 @@
 # Changelog
 All notable changes to **Maharashtra Heritage Explorer** will be documented in this file.
 
+## [1.2.0] - 2026-12-22
+### Added & Hardened
+- Fixed `.heritage-card` CSS containment (`position: relative;`) so `.stretched-link` overlays no longer block search, category, or favorite buttons.
+- Added instant auto-submit filtering on `/destinations/` and clickable category badges on destination detail pages.
+- Added production security systems: `SecurityHeadersMiddleware` (`CSP`, `Permissions-Policy`), login brute-force rate limiting (`429` after 5 failures), `logs/security.log` audit logging, `validate_image_file` (Pillow verification + 5 MB cap), `url_has_allowed_host_and_scheme` open-redirect guard, HTTPS/HSTS production settings, custom `403`/`404`/`500` error pages, and `config/tests_security.py`.
+- Added 7 natural & waterfall destinations (**Kalu Waterfall**, **Thoseghar Waterfalls**, **Randha Falls**, **Lingmala Waterfall**, **Amboli Waterfall**, **Vajrai Waterfall**, and **Sanjay Gandhi National Park**) bringing total catalog to **30 destinations**, **13 districts**, **9 categories**, and **196 gallery images**.
+- Verified all **17/17 automated tests** passing.
+
 ## [1.1.0] - 2026-12-22
 ### Added & Improved
 - Upgraded Destination Detail pages with a Bootstrap 5 photo carousel (`#destinationPhotoCarousel`) and quick-highlights strip.
