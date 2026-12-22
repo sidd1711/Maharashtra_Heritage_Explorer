@@ -34,9 +34,11 @@ class Command(BaseCommand):
             ('Raigad', 'Konkan'),
             ('Mumbai', 'Konkan'),
             ('Sindhudurg', 'Konkan'),
+            ('Thane', 'Konkan'),
             ('Pune', 'Western Maharashtra'),
             ('Satara', 'Western Maharashtra'),
             ('Kolhapur', 'Western Maharashtra'),
+            ('Ahmednagar', 'Western Maharashtra'),
             ('Chhatrapati Sambhajinagar', 'Marathwada'),
             ('Chandrapur', 'Vidarbha'),
             ('Buldhana', 'Vidarbha'),
@@ -648,6 +650,182 @@ class Command(BaseCommand):
                 'nearby_attractions': 'Gateway of India, Marine Drive, Chhatrapati Shivaji Maharaj Terminus',
                 'source_reference': 'Wikipedia & Kala Ghoda Association',
                 'is_featured': False,
+                'is_popular': True,
+            },
+            {
+                'name': 'Kalu Waterfall',
+                'category': 'Waterfalls and Lakes',
+                'district': 'Thane',
+                'short_description': 'Spectacular multi-tiered monsoon cascade near Malshej Ghat and Harishchandragad, fed by the Kalu River.',
+                'historical_background': (
+                    'Located in the rugged Sahyadri escarpment near Khireshwar and Malshej Ghat, the Kalu Waterfall plunges in dramatic '
+                    'multi-stage drops from the Harishchandragad plateau into the Konkan valley below.'
+                ),
+                'cultural_importance': (
+                    'A celebrated monsoon trekking landmark in the Malshej–Harishchandragad eco-region, bordered by dense Western Ghats forest '
+                    'and historic mountain passes.'
+                ),
+                'latitude': 19.349000,
+                'longitude': 73.776000,
+                'visiting_hours': '6:00 AM to 5:30 PM (Best during daylight hours)',
+                'entry_fee': 'Free trail access (Local village eco-parking / guide charges optional)',
+                'estimated_cost_inr': 0,
+                'accessibility_info': 'Accessible via a scenic monsoon trek from Khireshwar village near Malshej Ghat.',
+                'best_season': 'July to October (Monsoon & Post-Monsoon)',
+                'travel_tips': 'Avoid stepping close to wet cliff edges; strong winds can reverse the waterfall spray upward.',
+                'nearby_attractions': 'Malshej Ghat, Harishchandragad Fort, Pimpalgaon Joga Dam',
+                'source_reference': 'Maharashtra Tourism & Sahyadri Trekking Records',
+                'is_featured': True,
+                'is_popular': True,
+            },
+            {
+                'name': 'Thoseghar Waterfalls',
+                'category': 'Waterfalls and Lakes',
+                'district': 'Satara',
+                'short_description': 'Series of cascading waterfalls plunging up to 200 meters in a lush Sahyadri gorge near Satara.',
+                'historical_background': (
+                    'Situated on the edge of the Konkan escarpment near the Chalkewadi plateau (~20 km from Satara), Thoseghar features '
+                    'both smaller stepped falls and a dramatic ~200-meter single plunge into a forested valley.'
+                ),
+                'cultural_importance': (
+                    'One of Maharashtra\'s most prominent monsoon eco-tourism destinations, managed with safe viewing platforms and eco-trails.'
+                ),
+                'latitude': 17.596400,
+                'longitude': 73.845300,
+                'visiting_hours': '8:00 AM to 5:30 PM (Daily)',
+                'entry_fee': '₹20–₹50 nominal eco-development entry fee',
+                'estimated_cost_inr': 30,
+                'accessibility_info': 'Road-accessible from Satara with paved walkways leading to fenced viewing decks.',
+                'best_season': 'July to November',
+                'travel_tips': 'Combine Thoseghar with Chalkewadi Windmill Plateau and Sajjangad Fort on the same day.',
+                'nearby_attractions': 'Chalkewadi Windmill Plateau, Kaas Plateau, Sajjangad Fort',
+                'source_reference': 'Wikipedia & Satara District Tourism',
+                'is_featured': True,
+                'is_popular': True,
+            },
+            {
+                'name': 'Randha Falls',
+                'category': 'Waterfalls and Lakes',
+                'district': 'Ahmednagar',
+                'short_description': 'Thundering 45-meter waterfall on the Pravara River set inside a dramatic rocky gorge at Bhandardara.',
+                'historical_background': (
+                    'Formed where the Pravara River plunges 170 feet (45 meters) into a deep basalt gorge near Wilson Dam, Randha Falls '
+                    'is the third-largest waterfall in the Bhandardara region and also powers a nearby hydroelectric station.'
+                ),
+                'cultural_importance': (
+                    'A centerpiece of the Bhandardara eco-tourism belt alongside Arthur Lake and the ancient Amruteshwar Temple at Ratanwadi.'
+                ),
+                'latitude': 19.538700,
+                'longitude': 73.760600,
+                'visiting_hours': '7:00 AM to 6:00 PM (Daily)',
+                'entry_fee': 'Free viewpoint access',
+                'estimated_cost_inr': 0,
+                'accessibility_info': 'Easily reachable by road from Bhandardara (~10 km) and Igatpuri.',
+                'best_season': 'July to December',
+                'travel_tips': 'Visit the Ghorpada Devi Temple perched right on the cliff overlooking the falls.',
+                'nearby_attractions': 'Wilson Dam, Arthur Lake, Umbrella Falls, Kalsubai Peak',
+                'source_reference': 'Wikipedia & Ahmednagar District Gazetteer',
+                'is_featured': False,
+                'is_popular': True,
+            },
+            {
+                'name': 'Lingmala Waterfall',
+                'category': 'Waterfalls and Lakes',
+                'district': 'Satara',
+                'short_description': 'Scenic 600-foot cascade surrounded by dense evergreen forests along the Mahabaleshwar–Panchgani road.',
+                'historical_background': (
+                    'Fed by the Venna River, Lingmala Waterfall drops in two distinct stages—a gentle upper cascade popular with families '
+                    'and a soaring 600-foot main plunge visible from the forest viewpoint.'
+                ),
+                'cultural_importance': (
+                    'A hallmark natural attraction of the Mahabaleshwar plateau within the Western Ghats biodiversity corridor.'
+                ),
+                'latitude': 17.921800,
+                'longitude': 73.686500,
+                'visiting_hours': '8:00 AM to 5:30 PM (Daily)',
+                'entry_fee': '₹20 nominal forest check-post entry fee',
+                'estimated_cost_inr': 20,
+                'accessibility_info': 'Located ~6 km from Mahabaleshwar; ~1.5 km paved forest walk from the gate.',
+                'best_season': 'July to December',
+                'travel_tips': 'Wear non-slip footwear during monsoon showers along the stone forest steps.',
+                'nearby_attractions': 'Mahabaleshwar, Venna Lake, Mapro Garden, Panchgani',
+                'source_reference': 'Wikipedia & Maharashtra Forest Department',
+                'is_featured': False,
+                'is_popular': True,
+            },
+            {
+                'name': 'Amboli Waterfall',
+                'category': 'Waterfalls and Lakes',
+                'district': 'Sindhudurg',
+                'short_description': 'Popular roadside cascade in the mist-laden Amboli Ghat hill station, one of India\'s wettest biodiversity hotspots.',
+                'historical_background': (
+                    'Nestled in the southern Sahyadris along the Savantwadi–Belgaum ghat road, Amboli receives some of Maharashtra\'s '
+                    'heaviest monsoon rainfall, feeding numerous seasonal waterfalls including the famous main Amboli Waterfall.'
+                ),
+                'cultural_importance': (
+                    'Recognized globally by ecologists for endemic amphibians and flora of the Western Ghats.'
+                ),
+                'latitude': 15.964700,
+                'longitude': 73.997800,
+                'visiting_hours': '6:00 AM to 6:00 PM (Daily)',
+                'entry_fee': 'Free access',
+                'estimated_cost_inr': 0,
+                'accessibility_info': 'Directly accessible along the Amboli Ghat state highway with stepped viewpoints.',
+                'best_season': 'June to October',
+                'travel_tips': 'Visit early morning on weekdays during monsoon to avoid weekend ghat traffic.',
+                'nearby_attractions': 'Hiranyakeshi Temple, Kavlesad Point, Nangartaas Waterfall',
+                'source_reference': 'Wikipedia & Sindhudurg District Tourism',
+                'is_featured': False,
+                'is_popular': True,
+            },
+            {
+                'name': 'Vajrai Waterfall',
+                'category': 'Waterfalls and Lakes',
+                'district': 'Satara',
+                'short_description': 'One of India\'s tallest three-tiered waterfalls (~260 meters) plunging down a sheer cliff near Bhambavli and Kaas.',
+                'historical_background': (
+                    'Originating from the Urmodi River near Bhambavli village in Satara district, Vajrai (Bhambavli Vajrai) drops across '
+                    'three dramatic tiers totaling roughly 260 meters (853 feet).'
+                ),
+                'cultural_importance': (
+                    'Maintains water flow well beyond peak monsoon into early winter, surrounded by lush Western Ghats valleys and wildflower plateaus.'
+                ),
+                'latitude': 17.717600,
+                'longitude': 73.806500,
+                'visiting_hours': '7:00 AM to 5:30 PM (Daily)',
+                'entry_fee': '₹30 nominal village eco-tourism entry fee',
+                'estimated_cost_inr': 30,
+                'accessibility_info': 'Accessible by road from Satara (~27 km via Kaas road) followed by a short forest trail.',
+                'best_season': 'July to December',
+                'travel_tips': 'Pair a morning visit to Vajrai Waterfall with an afternoon walk at nearby Kaas Plateau.',
+                'nearby_attractions': 'Kaas Plateau, Kaas Lake, Thoseghar Waterfalls',
+                'source_reference': 'Wikipedia & Satara District Gazetteer',
+                'is_featured': False,
+                'is_popular': False,
+            },
+            {
+                'name': 'Sanjay Gandhi National Park',
+                'category': 'Nature and Wildlife',
+                'district': 'Mumbai',
+                'short_description': 'Unique 87 sq km protected urban forest reserve in Mumbai housing the ancient rock-cut Kanheri Caves and rich wildlife.',
+                'historical_background': (
+                    'Originally established as Krishnagiri National Park in 1969 and renamed Sanjay Gandhi National Park in 1996, the reserve '
+                    'protects a remarkable tract of tropical deciduous forest inside Mumbai\'s metropolitan boundary.'
+                ),
+                'cultural_importance': (
+                    'Home to the 1st-century BCE–10th-century CE Kanheri Buddhist Caves, Tulsi and Vihar lakes, and free-ranging leopards and spotted deer.'
+                ),
+                'latitude': 19.214700,
+                'longitude': 72.910600,
+                'visiting_hours': '7:30 AM to 5:30 PM (Closed on Mondays)',
+                'entry_fee': '₹85 (Adults) / ₹45 (Children) — Kanheri Caves & Safari charged separately',
+                'estimated_cost_inr': 85,
+                'accessibility_info': 'Main gate at Borivali East (~1 km from Borivali Railway Station & Western Express Highway).',
+                'best_season': 'October to March (Also lush green July–September)',
+                'travel_tips': 'Rent bicycles or use the park shuttle inside to reach Kanheri Caves comfortably.',
+                'nearby_attractions': 'Kanheri Caves, Tulsi Lake, Global Vipassana Pagoda',
+                'source_reference': 'Wikipedia & Maharashtra Forest Department',
+                'is_featured': True,
                 'is_popular': True,
             },
         ]
