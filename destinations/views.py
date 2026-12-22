@@ -134,6 +134,18 @@ def destination_detail_view(request, slug):
             user=request.user, destination=destination
         ).first()
         review_form = DestinationReviewForm(instance=user_review)
+        if not user_review and getattr(settings, 'IS_VERCEL', False):
+            sess_rev = next(
+                (r for r in request.session.get('user_reviews', []) if r.get('destination_id') == destination.id),
+                None,
+            )
+            if sess_rev:
+                user_review = sess_rev
+                review_form = DestinationReviewForm(initial={
+                    'rating': sess_rev.get('rating', 5),
+                    'title': sess_rev.get('title', ''),
+                    'comment': sess_rev.get('comment', ''),
+                })
 
     related_destinations = (
         Destination.objects.filter(

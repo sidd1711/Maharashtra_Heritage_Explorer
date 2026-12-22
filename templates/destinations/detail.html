@@ -284,6 +284,25 @@
         <div class="row g-4">
           <div class="col-lg-7">
             <h3 class="font-editorial mb-3">Visitor Reviews</h3>
+            {% if user_review and user_review.status != 'approved' %}
+              <div class="border border-warning rounded-3 p-3 mb-3 bg-ivory">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong>{{ user.username }} <span class="badge bg-warning text-dark ms-1">{{ user_review.get_status_display|default:user_review.status_display|default:"Pending Moderation" }}</span></strong>
+                  <span class="text-warning small">
+                    {% for i in "12345" %}
+                      {% if forloop.counter <= user_review.rating %}
+                        <i class="fa-solid fa-star"></i>
+                      {% else %}
+                        <i class="fa-regular fa-star"></i>
+                      {% endif %}
+                    {% endfor %}
+                  </span>
+                </div>
+                {% if user_review.title %}<h6 class="fw-semibold mb-1">{{ user_review.title }}</h6>{% endif %}
+                <p class="small text-muted-editorial mb-1">{{ user_review.comment }}</p>
+                <small class="text-muted-editorial">Visible to you now; will appear publicly once approved by an admin.</small>
+              </div>
+            {% endif %}
             {% for review in approved_reviews %}
               <div class="border rounded-3 p-3 mb-3">
                 <div class="d-flex justify-content-between align-items-center mb-1">
