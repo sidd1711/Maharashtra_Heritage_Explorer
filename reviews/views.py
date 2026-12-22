@@ -66,3 +66,19 @@ def delete_review_view(request, pk):
         request.session.modified = True
     messages.info(request, 'Your review has been deleted.')
     return redirect('destinations:detail', slug=dest_slug)
+
+
+@login_required
+@require_POST
+def delete_destination_review_view(request, slug):
+    destination = get_object_or_404(Destination, slug=slug)
+    DestinationReview.objects.filter(destination=destination, user=request.user).delete()
+    if getattr(settings, 'IS_VERCEL', False):
+        sess_reviews = [
+            r for r in request.session.get('user_reviews', [])
+            if r.get('destination_id') != destination.id
+        ]
+        request.session['user_reviews'] = sess_reviews
+        request.session.modified = True
+    messages.info(request, 'Your review has been deleted.')
+    return redirect('destinations:detail', slug=destination.slug)

@@ -49,3 +49,22 @@ class DestinationModuleTests(TestCase):
 
         self.client.post(url)
         self.assertFalse(Favorite.objects.filter(user=self.user, destination=self.dest).exists())
+
+    def test_detail_renders_with_vercel_session_review_dict(self):
+        self.client.force_login(self.user)
+        session = self.client.session
+        session['user_reviews'] = [{
+            'destination_id': self.dest.id,
+            'destination_name': self.dest.name,
+            'destination_url': self.dest.get_absolute_url(),
+            'rating': 5,
+            'title': 'Great fort',
+            'comment': 'Scenic trek.',
+            'status': 'pending',
+            'status_display': 'Pending Moderation',
+        }]
+        session.save()
+        with self.settings(IS_VERCEL=True):
+            res = self.client.get(self.dest.get_absolute_url())
+        self.assertEqual(res.status_code, 200)
+        self.assertContains(res, 'Great fort')

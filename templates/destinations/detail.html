@@ -349,7 +349,7 @@
                   <button type="submit" class="btn btn-saffron w-100">Submit for Moderation</button>
                 </form>
                 {% if user_review %}
-                  <form method="post" action="{% url 'reviews:delete' user_review.pk %}" class="mt-2">
+                  <form method="post" action="{% if user_review.pk %}{% url 'reviews:delete' user_review.pk %}{% else %}{% url 'reviews:delete_by_destination' destination.slug %}{% endif %}" class="mt-2">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-sm btn-outline-danger w-100">Delete My Review</button>
                   </form>
