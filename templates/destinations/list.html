@@ -22,7 +22,7 @@
         </div>
         <div class="col-md-3">
           <label class="form-label small fw-semibold">Category</label>
-          <select name="category" class="form-select">
+          <select name="category" class="form-select" onchange="this.form.submit()">
             <option value="">All Categories</option>
             {% for cat in categories %}
               <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
@@ -31,7 +31,7 @@
         </div>
         <div class="col-md-2">
           <label class="form-label small fw-semibold">Region</label>
-          <select name="region" class="form-select">
+          <select name="region" class="form-select" onchange="this.form.submit()">
             <option value="">All Regions</option>
             {% for reg in regions %}
               <option value="{{ reg.slug }}" {% if selected_region == reg.slug %}selected{% endif %}>{{ reg.name }}</option>
@@ -40,14 +40,14 @@
         </div>
         <div class="col-md-2">
           <label class="form-label small fw-semibold">Sort By</label>
-          <select name="sort" class="form-select">
+          <select name="sort" class="form-select" onchange="this.form.submit()">
             <option value="name" {% if selected_sort == 'name' %}selected{% endif %}>Alphabetical</option>
             <option value="popular" {% if selected_sort == 'popular' %}selected{% endif %}>Most Viewed</option>
             <option value="recent" {% if selected_sort == 'recent' %}selected{% endif %}>Recently Added</option>
           </select>
         </div>
         <div class="col-md-1 d-grid">
-          <button type="submit" class="btn btn-saffron"><i class="fa-solid fa-filter"></i></button>
+          <button type="submit" class="btn btn-saffron" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
         </div>
       </div>
     </form>

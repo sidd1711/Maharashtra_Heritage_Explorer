@@ -182,6 +182,7 @@ h1, h2, h3, h4, .font-editorial {
 
 /* Cards */
 .heritage-card {
+  position: relative;
   background: var(--color-white);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
