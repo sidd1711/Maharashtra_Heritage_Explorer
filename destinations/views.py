@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+from django.db import IntegrityError
 from django.db.models import Avg, Count, F, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -157,17 +158,23 @@ def destination_detail_view(request, slug):
 
 
 @login_required
-@require_POST
 def toggle_favorite_view(request, slug):
     destination = get_object_or_404(Destination, slug=slug)
-    fav, created = Favorite.objects.get_or_create(
-        user=request.user, destination=destination
-    )
-    if not created:
-        fav.delete()
-        messages.info(request, f'Removed "{destination.name}" from your saved destinations.')
-    else:
+    if request.method != 'POST':
+        return redirect(destination.get_absolute_url())
+
+    try:
+        fav, created = Favorite.objects.get_or_create(
+            user=request.user, destination=destination
+        )
+        if not created:
+            fav.delete()
+            messages.info(request, f'Removed "{destination.name}" from your saved destinations.')
+        else:
+            messages.success(request, f'Saved "{destination.name}" to your favorites.')
+    except IntegrityError:
         messages.success(request, f'Saved "{destination.name}" to your favorites.')
+
     next_url = request.POST.get('next', '')
     if not url_has_allowed_host_and_scheme(
         next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()
