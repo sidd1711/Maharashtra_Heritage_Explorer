@@ -39,7 +39,8 @@ A **premium tourism and cultural heritage editorial** aesthetic—combining the 
 ## 4. UI Components & Layout Standards
 - **Navigation Bar:** Sticky/clean top bar in `#18243A` (or `#FFFFFF` with `#18243A` text & saffron active underline), brand mark + concise links (Destinations, Map, Itinerary Planner, Culture Hub, Visitor Info, Auth/Profile).
 - **Hero Section:** Full-width Maharashtra heritage photography with subtle dark indigo scrim (`rgba(24, 36, 58, 0.58)`), `Playfair Display` headline *"Discover the Soul of Maharashtra."*, supporting subtitle, and integrated search bar + Explore CTA.
-- **Destination Cards:** Pure white (`#FFFFFF`) surface, `12px` border-radius, `16:10` cover image with `object-fit: cover`, category pill, district/region label, title, 2-line excerpt, and subtle elevation on hover (`translateY(-3px)`).
+- **Destination Cards:** Pure white (`#FFFFFF`) surface, `14px` border-radius, `16:10` cover image with `object-fit: cover`, category pill, district/region label, title, 2-line excerpt, subtle elevation on hover (`translateY(-4px)`), and an interactive **hover-activated photo carousel** with indicator dots cycling through the destination's gallery photos.
+- **Destination Detail Carousel:** Full-width `460px` desktop (`280px` mobile) Bootstrap 5 carousel with dark indigo gradient caption overlay, prev/next controls, and slide indicators above the topic tabs.
 - **Buttons:**
   - Primary: `#D97732` background, `#FFFFFF` text, `8px` radius.
   - Secondary / Outline: `1px solid #18243A`, `#18243A` text.
