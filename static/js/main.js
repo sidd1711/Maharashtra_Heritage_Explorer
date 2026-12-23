@@ -1,4 +1,53 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Scroll Progress Bar & Back-to-Top button
+  const progressBar = document.getElementById('scrollProgressBar');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  if (progressBar || backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      if (progressBar && docHeight > 0) {
+        progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+      }
+      if (backToTopBtn) {
+        backToTopBtn.classList.toggle('visible', scrollTop > 320);
+      }
+    }, { passive: true });
+  }
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Smooth Scroll Reveal & Stat Counter animation
+  const revealEls = document.querySelectorAll('.reveal-on-scroll');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('revealed');
+        entry.target.querySelectorAll('.stat-counter').forEach((counter) => {
+          const target = parseInt(counter.dataset.target || '0', 10);
+          if (!target || counter.dataset.counted) return;
+          counter.dataset.counted = '1';
+          let current = 0;
+          const step = Math.max(1, Math.ceil(target / 24));
+          const tick = () => {
+            current = Math.min(target, current + step);
+            counter.textContent = current;
+            if (current < target) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach((el) => obs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('revealed'));
+  }
+
   // Skeleton shimmer fade-in for destination card & carousel images
   document.querySelectorAll('.showcase-bg-wrap, .destination-carousel').forEach((wrap) => {
     const firstImg = wrap.querySelector('img');

@@ -31,12 +31,17 @@
   {% block extra_css %}{% endblock %}
 </head>
 <body>
+  <div id="scrollProgressBar" aria-hidden="true"></div>
   {% include 'includes/navbar.html' %}
 
   <main>
     {% include 'includes/messages.html' %}
     {% block content %}{% endblock %}
   </main>
+
+  <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
 
   {% include 'includes/footer.html' %}
 

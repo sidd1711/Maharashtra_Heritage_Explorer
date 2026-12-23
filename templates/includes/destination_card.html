@@ -2,9 +2,9 @@
   <!-- Full-bleed background photo & hover carousel layers -->
   <div class="showcase-bg-wrap">
     {% if destination.cover_image %}
-      <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }}" class="card-slide active">
+      <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }}" class="card-slide active" decoding="async">
       {% for img in destination.images.all|slice:":5" %}
-        <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="card-slide">
+        <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="card-slide" decoding="async">
       {% endfor %}
       {% if destination.images.all %}
         <div class="card-slide-dots showcase-dots" aria-hidden="true">

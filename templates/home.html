@@ -66,8 +66,40 @@
   </div>
 </section>
 
+<!-- Animated Heritage Stats Strip -->
+<section class="py-4 border-bottom reveal-on-scroll">
+  <div class="container">
+    <div class="row g-3 text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-glass-pill p-3">
+          <div class="fs-3 fw-bold font-editorial text-saffron"><span class="stat-counter" data-target="30">30</span>+</div>
+          <div class="small text-muted-editorial fw-medium">Heritage &amp; Natural Sites</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-glass-pill p-3">
+          <div class="fs-3 fw-bold font-editorial text-saffron"><span class="stat-counter" data-target="{{ categories|length }}">{{ categories|length }}</span></div>
+          <div class="small text-muted-editorial fw-medium">Curated Categories</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-glass-pill p-3">
+          <div class="fs-3 fw-bold font-editorial text-saffron"><span class="stat-counter" data-target="{{ regions|length }}">{{ regions|length }}</span></div>
+          <div class="small text-muted-editorial fw-medium">Cultural Regions</div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-glass-pill p-3">
+          <div class="fs-3 fw-bold font-editorial text-saffron"><span class="stat-counter" data-target="190">190</span>+</div>
+          <div class="small text-muted-editorial fw-medium">Real Photographs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 2. Heritage Categories -->
-<section class="section-padding bg-white border-bottom">
+<section class="section-padding bg-white border-bottom reveal-on-scroll">
   <div class="container">
     <div class="text-center mb-5">
       <div class="section-eyebrow">Curated Themes</div>
@@ -85,11 +117,25 @@
         </div>
       {% endfor %}
     </div>
+
+    <!-- Explore by Maharashtra Region -->
+    <div class="mt-5 pt-3 text-center reveal-on-scroll">
+      <div class="small text-uppercase fw-bold text-muted-editorial mb-3" style="letter-spacing: 0.1em;">
+        <i class="fa-solid fa-map-pin text-saffron me-1"></i>Discover by Maharashtra Region
+      </div>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        {% for region in regions %}
+          <a href="{% url 'destinations:list' %}?region={{ region.slug }}" class="region-pill-card">
+            <i class="fa-solid fa-compass text-gold me-1"></i>{{ region.name }}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- 3. Featured Destinations -->
-<section class="section-padding">
+<section class="section-padding reveal-on-scroll">
   <div class="container">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
       <div>

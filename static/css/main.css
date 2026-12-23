@@ -992,6 +992,126 @@ body {
   border-radius: 16px;
 }
 
+/* =========================================================
+   Scroll Progress, Back-to-Top, Stats & Region Pills
+   ========================================================= */
+#scrollProgressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-saffron), var(--color-gold));
+  z-index: 1080;
+  transition: width 0.08s linear;
+}
+
+.back-to-top-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(18, 28, 45, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: all 0.25s ease;
+  z-index: 1050;
+  cursor: pointer;
+}
+
+.back-to-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  background: var(--color-saffron);
+  transform: translateY(-3px);
+}
+
+.stat-glass-pill {
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 16px;
+  border: 1px solid rgba(24, 36, 58, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.stat-glass-pill:hover {
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .stat-glass-pill {
+  background: rgba(21, 30, 48, 0.45);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.region-pill-card {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-indigo);
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(24, 36, 58, 0.08);
+  transition: all 0.2s ease;
+}
+
+.region-pill-card:hover {
+  background: var(--color-saffron);
+  color: #FFFFFF;
+  border-color: var(--color-saffron);
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .region-pill-card {
+  color: #F4EFE4;
+  background: rgba(21, 30, 48, 0.55);
+  border-color: rgba(212, 175, 106, 0.18);
+}
+
+[data-theme="dark"] .region-pill-card:hover {
+  background: var(--color-saffron);
+  color: #FFFFFF;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 .showcase-cta-btn {
   background: rgba(255, 255, 255, 0.90);
   backdrop-filter: blur(10px);
