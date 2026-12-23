@@ -112,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryItems = Array.from(document.querySelectorAll('.gallery-lightbox-item'));
   const lightboxEl = document.getElementById('galleryLightboxModal');
   if (galleryItems.length && lightboxEl && typeof bootstrap !== 'undefined') {
+    document.body.appendChild(lightboxEl);
     const lightboxModal = new bootstrap.Modal(lightboxEl);
     const imgEl = document.getElementById('lightboxImg');
     const capEl = document.getElementById('lightboxCaption');

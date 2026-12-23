@@ -233,27 +233,6 @@
         </div>
       </div>
 
-      <!-- Fullscreen Gallery Lightbox Modal -->
-      <div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-xl">
-          <div class="modal-content bg-dark text-white border-0 rounded-4 overflow-hidden">
-            <div class="modal-header border-secondary">
-              <h6 class="modal-title font-editorial text-white mb-0" id="lightboxCaption"></h6>
-              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body p-0 text-center position-relative bg-black">
-              <img id="lightboxImg" src="" alt="" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain;">
-              <button type="button" id="lightboxPrev" class="btn btn-dark position-absolute top-50 start-0 translate-middle-y ms-2 rounded-circle opacity-75" aria-label="Previous photo">
-                <i class="fa-solid fa-chevron-left"></i>
-              </button>
-              <button type="button" id="lightboxNext" class="btn btn-dark position-absolute top-50 end-0 translate-middle-y me-2 rounded-circle opacity-75" aria-label="Next photo">
-                <i class="fa-solid fa-chevron-right"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- TAB 3: Visitor Information -->
       <div class="tab-pane fade" id="tab-visitor" role="tabpanel" aria-labelledby="tab-visitor-btn">
         <h3 class="font-editorial mb-4">Practical Visitor Information</h3>
@@ -418,6 +397,27 @@
     {% endif %}
   </div>
 </section>
+
+<!-- Fullscreen Gallery Lightbox Modal (placed outside glass/transform containers) -->
+<div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content bg-dark text-white border-0 rounded-4 overflow-hidden">
+      <div class="modal-header border-secondary">
+        <h6 class="modal-title font-editorial text-white mb-0" id="lightboxCaption"></h6>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-0 text-center position-relative bg-black">
+        <img id="lightboxImg" src="" alt="" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain;">
+        <button type="button" id="lightboxPrev" class="btn btn-dark position-absolute top-50 start-0 translate-middle-y ms-2 rounded-circle opacity-75" aria-label="Previous photo">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" id="lightboxNext" class="btn btn-dark position-absolute top-50 end-0 translate-middle-y me-2 rounded-circle opacity-75" aria-label="Next photo">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}
 
 {% block extra_js %}
