@@ -50,13 +50,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const bounds = [];
         items.forEach(d => {
+          const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${d.latitude},${d.longitude}`;
           const marker = L.marker([d.latitude, d.longitude]).addTo(markerLayer);
           marker.bindPopup(`
-            <div style="min-width:190px;">
+            <div style="min-width:200px;">
               <strong>${d.name}</strong><br>
               <span class="badge bg-secondary mb-1">${d.category}</span><br>
               <small>${d.district}, ${d.region}</small><br>
-              <a href="${d.url}" class="btn btn-sm btn-warning mt-2 text-white">View Details</a>
+              <div class="d-flex gap-1 mt-2">
+                <a href="${d.url}" class="btn btn-sm btn-warning text-white">Details</a>
+                <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">Google Maps</a>
+              </div>
             </div>
           `);
           bounds.push([d.latitude, d.longitude]);
@@ -72,7 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 </div>
                 <h5 class="font-editorial mb-2">${d.name}</h5>
                 <p class="small text-muted-editorial flex-grow-1">${d.short_description}</p>
-                <a href="${d.url}" class="btn btn-sm btn-outline-indigo mt-2">Explore Site</a>
+                <div class="d-flex gap-2 mt-2">
+                  <a href="${d.url}" class="btn btn-sm btn-outline-indigo flex-grow-1">Explore Site</a>
+                  <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-saffron"><i class="fa-solid fa-location-dot me-1"></i>Maps</a>
+                </div>
               </div>
             `;
             listContainer.appendChild(card);

@@ -271,11 +271,23 @@
 
       <!-- TAB 4: Location & Map -->
       <div class="tab-pane fade" id="tab-map" role="tabpanel" aria-labelledby="tab-map-btn">
-        <h3 class="font-editorial mb-3">Geographical Location</h3>
-        <p class="small text-muted-editorial mb-3">
-          Coordinates: <strong>{{ destination.latitude }}, {{ destination.longitude }}</strong> &middot;
-          {{ destination.district.name }}, {{ destination.district.region.name }}
-        </p>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+          <div>
+            <h3 class="font-editorial mb-1">Geographical Location</h3>
+            <p class="small text-muted-editorial mb-0">
+              Coordinates: <strong>{{ destination.latitude }}, {{ destination.longitude }}</strong> &middot;
+              {{ destination.district.name }}, {{ destination.district.region.name }}
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="https://www.google.com/maps/search/?api=1&query={{ destination.latitude }},{{ destination.longitude }}" target="_blank" rel="noopener noreferrer" class="btn btn-saffron btn-sm px-3">
+              <i class="fa-solid fa-location-dot me-1"></i>Open in Google Maps
+            </a>
+            <a href="https://www.google.com/maps/dir/?api=1&destination={{ destination.latitude }},{{ destination.longitude }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-indigo btn-sm px-3">
+              <i class="fa-solid fa-diamond-turn-right me-1"></i>Get Directions
+            </a>
+          </div>
+        </div>
         <div id="detailMap" class="map-container-sm"></div>
       </div>
 
@@ -398,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(detailMap);
     L.marker([lat, lng]).addTo(detailMap)
-      .bindPopup("<strong>{{ destination.name|escapejs }}</strong><br>{{ destination.district.name|escapejs }}")
+      .bindPopup("<strong>{{ destination.name|escapejs }}</strong><br>{{ destination.district.name|escapejs }}<br><a href='https://www.google.com/maps/search/?api=1&query={{ destination.latitude }},{{ destination.longitude }}' target='_blank' rel='noopener noreferrer'>Open in Google Maps &rarr;</a>")
       .openPopup();
   };
 
