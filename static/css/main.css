@@ -516,12 +516,36 @@ h1, h2, h3, h4, .font-editorial {
    ========================================================= */
 [data-theme="dark"] {
   --color-ivory: #0D1320;
-  --color-white: #151E30;
   --color-charcoal: #EAE4D7;
   --color-muted: #A8B2C5;
   --border-subtle: rgba(198, 161, 91, 0.22);
   --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.38);
   --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .heritage-card,
+[data-theme="dark"] .info-fact-box,
+[data-theme="dark"] .destination-highlight-strip,
+[data-theme="dark"] .kpi-card {
+  background-color: #151E30;
+  color: #EAE4D7;
+}
+
+[data-theme="dark"] .navbar-heritage .navbar-brand,
+[data-theme="dark"] .navbar-heritage .navbar-brand span,
+[data-theme="dark"] .hero-title,
+[data-theme="dark"] .btn-saffron,
+[data-theme="dark"] .text-white {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .navbar-heritage .nav-link {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+[data-theme="dark"] .navbar-heritage .nav-link:hover,
+[data-theme="dark"] .navbar-heritage .nav-link.active {
+  color: var(--color-gold);
 }
 
 [data-theme="dark"] body {
