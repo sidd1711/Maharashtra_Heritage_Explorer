@@ -1,4 +1,30 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Rich Dark Mode toggle & persistence
+  const themeInputs = document.querySelectorAll('.theme-toggle-input');
+  const applyTheme = (isDark) => {
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.setAttribute('data-bs-theme', 'dark');
+      localStorage.setItem('mhe_theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      document.documentElement.removeAttribute('data-bs-theme');
+      localStorage.setItem('mhe_theme', 'light');
+    }
+    themeInputs.forEach((input) => {
+      input.checked = isDark;
+    });
+  };
+
+  const initialDark = localStorage.getItem('mhe_theme') === 'dark';
+  applyTheme(initialDark);
+
+  themeInputs.forEach((input) => {
+    input.addEventListener('change', (e) => {
+      applyTheme(e.target.checked);
+    });
+  });
+
   // Newsletter preview feedback
   const newsletterForm = document.getElementById('newsletterForm');
   if (newsletterForm) {
