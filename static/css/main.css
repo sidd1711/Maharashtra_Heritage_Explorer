@@ -3,18 +3,18 @@
    ========================================================= */
 
 :root {
-  --color-indigo: #121C2D;
-  --color-indigo-dark: #0A101B;
-  --color-saffron: #C86428;
-  --color-saffron-hover: #AE521B;
-  --color-gold: #D4AF6A;
-  --color-ivory: #F7F4EE;
-  --color-charcoal: #1D232E;
-  --color-muted: #5E6778;
+  --color-indigo: #0F2922;
+  --color-indigo-dark: #081A15;
+  --color-saffron: #C2593F;
+  --color-saffron-hover: #A6462F;
+  --color-gold: #D1A377;
+  --color-ivory: #F5F1E8;
+  --color-charcoal: #18221E;
+  --color-muted: #5A6660;
   --color-white: #FFFFFF;
-  --border-subtle: rgba(18, 28, 45, 0.08);
-  --shadow-card: 0 8px 28px rgba(18, 28, 45, 0.07);
-  --shadow-card-hover: 0 16px 38px rgba(18, 28, 45, 0.14);
+  --border-subtle: rgba(15, 41, 34, 0.08);
+  --shadow-card: 0 8px 28px rgba(15, 41, 34, 0.08);
+  --shadow-card-hover: 0 16px 38px rgba(15, 41, 34, 0.16);
   --radius-md: 12px;
   --radius-lg: 16px;
 }
@@ -662,15 +662,15 @@ h1, h2, h3, h4, .font-editorial {
    Rich Heritage Dark Mode ([data-theme="dark"])
    ========================================================= */
 [data-theme="dark"] {
-  --color-ivory: #070B14;
-  --color-charcoal: #E4DEC9;
-  --color-muted: #9DA8BE;
-  --color-gold: #E0BE7B;
-  --color-saffron: #D97330;
-  --color-saffron-hover: #C25E1F;
-  --border-subtle: rgba(212, 175, 106, 0.16);
-  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.42);
-  --shadow-card-hover: 0 18px 42px rgba(0, 0, 0, 0.62);
+  --color-ivory: #07120E;
+  --color-charcoal: #DDE5E0;
+  --color-muted: #94A69E;
+  --color-gold: #E0B489;
+  --color-saffron: #D4654A;
+  --color-saffron-hover: #B84F36;
+  --border-subtle: rgba(209, 163, 119, 0.16);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.44);
+  --shadow-card-hover: 0 18px 42px rgba(0, 0, 0, 0.64);
 }
 
 [data-theme="dark"] .heritage-card,
@@ -856,34 +856,34 @@ h1, h2, h3, h4, .font-editorial {
    Glassmorphism UI Layer (Light & Rich Dark Modes)
    ========================================================= */
 body {
-  background-color: #F7F4EE;
+  background-color: #F5F1E8;
   background-image:
-    radial-gradient(at 10% 8%, rgba(200, 100, 40, 0.09) 0px, transparent 48%),
-    radial-gradient(at 90% 16%, rgba(212, 175, 106, 0.16) 0px, transparent 46%),
-    radial-gradient(at 50% 88%, rgba(18, 28, 45, 0.06) 0px, transparent 52%);
+    radial-gradient(at 10% 8%, rgba(194, 89, 63, 0.10) 0px, transparent 48%),
+    radial-gradient(at 90% 16%, rgba(15, 41, 34, 0.10) 0px, transparent 46%),
+    radial-gradient(at 50% 88%, rgba(209, 163, 119, 0.16) 0px, transparent 52%);
   background-attachment: fixed;
 }
 
 [data-theme="dark"] body {
-  background-color: #070B14;
+  background-color: #07120E;
   background-image:
-    radial-gradient(at 14% 12%, rgba(217, 115, 48, 0.14) 0px, transparent 46%),
-    radial-gradient(at 86% 22%, rgba(224, 190, 123, 0.11) 0px, transparent 45%),
-    radial-gradient(at 50% 90%, rgba(22, 46, 82, 0.28) 0px, transparent 55%);
+    radial-gradient(at 14% 12%, rgba(212, 101, 74, 0.15) 0px, transparent 46%),
+    radial-gradient(at 86% 22%, rgba(224, 180, 137, 0.12) 0px, transparent 45%),
+    radial-gradient(at 50% 90%, rgba(18, 68, 52, 0.34) 0px, transparent 55%);
   background-attachment: fixed;
 }
 
 .navbar-heritage {
-  background-color: rgba(24, 36, 58, 0.76) !important;
+  background-color: rgba(15, 41, 34, 0.78) !important;
   backdrop-filter: blur(18px) saturate(165%);
   -webkit-backdrop-filter: blur(18px) saturate(165%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 8px 32px rgba(10, 16, 28, 0.16);
+  box-shadow: 0 8px 32px rgba(8, 26, 21, 0.18);
 }
 
 [data-theme="dark"] .navbar-heritage {
-  background-color: rgba(9, 15, 27, 0.74) !important;
-  border-bottom: 1px solid rgba(198, 161, 91, 0.28);
+  background-color: rgba(7, 18, 14, 0.78) !important;
+  border-bottom: 1px solid rgba(209, 163, 119, 0.28);
 }
 
 .hero-search-card {
@@ -927,9 +927,9 @@ body {
 [data-theme="dark"] .tab-content.bg-white,
 [data-theme="dark"] .heritage-tabs.bg-white,
 [data-theme="dark"] .dropdown-menu {
-  background: rgba(21, 30, 48, 0.42) !important;
+  background: rgba(13, 30, 24, 0.56) !important;
   border-radius: 16px;
-  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.24);
   backdrop-filter: blur(6.5px);
   -webkit-backdrop-filter: blur(6.5px);
   border: 1px solid rgba(255, 255, 255, 0.06) !important;
