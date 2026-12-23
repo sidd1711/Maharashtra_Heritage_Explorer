@@ -240,7 +240,7 @@ h1, h2, h3, h4, .font-editorial {
 .destination-showcase-card {
   position: relative;
   border-radius: 22px;
-  min-height: 410px;
+  min-height: 455px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background-color: #111827;
   overflow: hidden;
@@ -252,8 +252,8 @@ h1, h2, h3, h4, .font-editorial {
 }
 
 .destination-showcase-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 22px 46px rgba(16, 24, 40, 0.28);
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62), 0 10px 24px rgba(0, 0, 0, 0.38);
 }
 
 .showcase-bg-wrap {
@@ -358,7 +358,7 @@ h1, h2, h3, h4, .font-editorial {
 
 @media (max-width: 767.98px) {
   .destination-showcase-card {
-    min-height: 360px;
+    min-height: 395px;
     border-radius: 18px;
   }
   .showcase-content {
