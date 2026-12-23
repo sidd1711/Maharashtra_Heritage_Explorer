@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => {});
   }
 
-  // Share Destination button (Web Share API with clipboard fallback)
+  // Share Destination button (Web Share API with reliable clipboard fallback)
   const shareBtn = document.getElementById('shareDestinationBtn');
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {
@@ -124,8 +124,22 @@ document.addEventListener('DOMContentLoaded', () => {
           if (err && err.name === 'AbortError') return;
         }
       }
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url);
+      let copied = false;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        } catch (_) {}
+      }
+      if (!copied) {
+        const tmp = document.createElement('input');
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(tmp);
+      }
+      if (copied) {
         const orig = shareBtn.innerHTML;
         shareBtn.innerHTML = '<i class="fa-solid fa-check me-1"></i>Link Copied';
         setTimeout(() => { shareBtn.innerHTML = orig; }, 2000);
@@ -133,35 +147,51 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Destination Gallery Lightbox Modal
+  // Destination Gallery Fullscreen Lightbox Overlay (zero-dependency, never freezes)
   const galleryItems = Array.from(document.querySelectorAll('.gallery-lightbox-item'));
-  const lightboxEl = document.getElementById('galleryLightboxModal');
-  if (galleryItems.length && lightboxEl && typeof bootstrap !== 'undefined') {
-    document.body.appendChild(lightboxEl);
-    const lightboxModal = new bootstrap.Modal(lightboxEl);
+  const lightboxOverlay = document.getElementById('mheLightboxOverlay');
+  if (galleryItems.length && lightboxOverlay) {
+    document.body.appendChild(lightboxOverlay);
     const imgEl = document.getElementById('lightboxImg');
     const capEl = document.getElementById('lightboxCaption');
     const prevBtn = document.getElementById('lightboxPrev');
     const nextBtn = document.getElementById('lightboxNext');
+    const closeBtn = document.getElementById('lightboxClose');
     let activeIdx = 0;
 
     const showLightbox = (idx) => {
       activeIdx = (idx + galleryItems.length) % galleryItems.length;
       const item = galleryItems[activeIdx];
-      if (imgEl) imgEl.src = item.dataset.src;
-      if (imgEl) imgEl.alt = item.dataset.caption || '';
-      if (capEl) capEl.textContent = `${item.dataset.caption || ''} (${activeIdx + 1}/${galleryItems.length})`;
+      if (imgEl) {
+        imgEl.src = item.dataset.src;
+        imgEl.alt = item.dataset.caption || '';
+      }
+      if (capEl) capEl.textContent = `${item.dataset.caption || ''} (${activeIdx + 1} / ${galleryItems.length})`;
+      lightboxOverlay.classList.remove('d-none');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLightbox = () => {
+      lightboxOverlay.classList.add('d-none');
+      document.body.style.overflow = '';
     };
 
     galleryItems.forEach((item, idx) => {
-      item.addEventListener('click', () => {
-        showLightbox(idx);
-        lightboxModal.show();
-      });
+      item.addEventListener('click', () => showLightbox(idx));
     });
 
-    if (prevBtn) prevBtn.addEventListener('click', () => showLightbox(activeIdx - 1));
-    if (nextBtn) nextBtn.addEventListener('click', () => showLightbox(activeIdx + 1));
+    if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showLightbox(activeIdx - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); showLightbox(activeIdx + 1); });
+    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    lightboxOverlay.addEventListener('click', (e) => {
+      if (e.target === lightboxOverlay) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lightboxOverlay.classList.contains('d-none')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') showLightbox(activeIdx - 1);
+      if (e.key === 'ArrowRight') showLightbox(activeIdx + 1);
+    });
   }
 
   // Newsletter preview feedback

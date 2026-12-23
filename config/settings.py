@@ -140,7 +140,7 @@ if (BASE_DIR / 'staticfiles').exists():
     STATIC_ROOT = BASE_DIR / 'staticfiles'
 WHITENOISE_USE_FINDERS = True
 if not DEBUG:
-    WHITENOISE_MAX_AGE = 31536000
+    WHITENOISE_MAX_AGE = 3600
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'

@@ -399,25 +399,21 @@
   </div>
 </section>
 
-<!-- Fullscreen Gallery Lightbox Modal (placed outside glass/transform containers) -->
-<div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content bg-dark text-white border-0 rounded-4 overflow-hidden">
-      <div class="modal-header border-secondary">
-        <h6 class="modal-title font-editorial text-white mb-0" id="lightboxCaption"></h6>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body p-0 text-center position-relative bg-black">
-        <img id="lightboxImg" src="" alt="" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain;">
-        <button type="button" id="lightboxPrev" class="btn btn-dark position-absolute top-50 start-0 translate-middle-y ms-2 rounded-circle opacity-75" aria-label="Previous photo">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button type="button" id="lightboxNext" class="btn btn-dark position-absolute top-50 end-0 translate-middle-y me-2 rounded-circle opacity-75" aria-label="Next photo">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
-      </div>
-    </div>
+<!-- Fullscreen Gallery Lightbox Overlay -->
+<div id="mheLightboxOverlay" class="d-none" style="position:fixed;inset:0;z-index:99999;background:rgba(7,11,20,0.94);backdrop-filter:blur(8px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;">
+  <button type="button" id="lightboxClose" class="btn btn-outline-light rounded-circle position-absolute top-0 end-0 m-3" style="width:42px;height:42px;" aria-label="Close">
+    <i class="fa-solid fa-xmark"></i>
+  </button>
+  <div class="position-relative text-center" style="max-width:92vw;max-height:82vh;">
+    <img id="lightboxImg" src="" alt="" style="max-width:90vw;max-height:76vh;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+    <div id="lightboxCaption" class="text-white small mt-3"></div>
   </div>
+  <button type="button" id="lightboxPrev" class="btn btn-dark rounded-circle position-absolute top-50 start-0 translate-middle-y ms-3" style="width:44px;height:44px;" aria-label="Previous photo">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+  <button type="button" id="lightboxNext" class="btn btn-dark rounded-circle position-absolute top-50 end-0 translate-middle-y me-3" style="width:44px;height:44px;" aria-label="Next photo">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
 </div>
 {% endblock %}
 
