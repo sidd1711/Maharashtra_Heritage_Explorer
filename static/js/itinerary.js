@@ -131,6 +131,73 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (durationInput) durationInput.addEventListener('change', syncDayOptions);
+
+  // Curated Weekend Circuits (one-click preset loader)
+  const circuits = {
+    sahyadri: {
+      title: 'Sahyadri Forts & Pune Heritage Circuit',
+      days: 2,
+      stops: [
+        { name: 'Shivneri Fort', day: 1, notes: 'Morning fort trek at birthplace of Chhatrapati Shivaji Maharaj' },
+        { name: 'Shaniwar Wada', day: 1, notes: 'Afternoon Peshwa palace heritage walk in Pune' },
+        { name: 'Sinhagad Fort', day: 2, notes: 'Sunrise viewpoint and historical ramparts' },
+        { name: 'Raigad Fort', day: 2, notes: 'Ropeway ascent to Maratha Empire capital' }
+      ]
+    },
+    marathwada: {
+      title: 'Ajanta–Ellora & Lonar Geo-Heritage Loop',
+      days: 3,
+      stops: [
+        { name: 'Ajanta Caves', day: 1, notes: 'Ancient Buddhist murals & chaitya halls' },
+        { name: 'Ellora Caves', day: 2, notes: 'Monolithic Kailasa Temple & 34 rock-cut caves' },
+        { name: 'Daulatabad Fort', day: 2, notes: 'Medieval concentric fortress & Chand Minar' },
+        { name: 'Bibi Ka Maqbara', day: 2, notes: 'Sunset at the Deccan Charbagh mausoleum' },
+        { name: 'Lonar Crater Lake', day: 3, notes: 'Meteorite impact lake & rim temples' }
+      ]
+    },
+    satara: {
+      title: 'Satara Waterfalls & Kaas Plateau Trail',
+      days: 2,
+      stops: [
+        { name: 'Mahabaleshwar', day: 1, notes: 'Sahyadri viewpoints & Panchganga Temple' },
+        { name: 'Lingmala Waterfall', day: 1, notes: 'Scenic forest cascade along Venna River' },
+        { name: 'Kaas Plateau', day: 2, notes: 'UNESCO Valley of Flowers walk' },
+        { name: 'Vajrai Waterfall', day: 2, notes: 'Three-tiered 260m waterfall viewpoint' },
+        { name: 'Thoseghar Waterfalls', day: 2, notes: 'Afternoon gorge viewing decks' }
+      ]
+    }
+  };
+
+  const titleInput = document.getElementById('id_title');
+  document.querySelectorAll('.curated-circuit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cfg = circuits[btn.dataset.circuit];
+      if (!cfg) return;
+      if (titleInput) titleInput.value = cfg.title;
+      if (durationInput) {
+        durationInput.value = cfg.days;
+        syncDayOptions();
+      }
+      selectedStops = [];
+      cfg.stops.forEach(item => {
+        const dest = allDestinations.find(d => d.name === item.name);
+        if (dest) {
+          selectedStops.push({
+            destination_id: dest.id,
+            name: dest.name,
+            district: dest.district,
+            latitude: dest.latitude,
+            longitude: dest.longitude,
+            estimated_cost_inr: dest.estimated_cost_inr,
+            day: item.day,
+            notes: item.notes
+          });
+        }
+      });
+      renderStops();
+    });
+  });
+
   syncDayOptions();
   renderStops();
 });

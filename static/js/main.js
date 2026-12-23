@@ -85,6 +85,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Share Destination button (Web Share API with clipboard fallback)
+  const shareBtn = document.getElementById('shareDestinationBtn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const title = shareBtn.dataset.title || document.title;
+      const url = shareBtn.dataset.url || window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: `Explore ${title} on Maharashtra Heritage Explorer`, url });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        const orig = shareBtn.innerHTML;
+        shareBtn.innerHTML = '<i class="fa-solid fa-check me-1"></i>Link Copied';
+        setTimeout(() => { shareBtn.innerHTML = orig; }, 2000);
+      }
+    });
+  }
+
+  // Destination Gallery Lightbox Modal
+  const galleryItems = Array.from(document.querySelectorAll('.gallery-lightbox-item'));
+  const lightboxEl = document.getElementById('galleryLightboxModal');
+  if (galleryItems.length && lightboxEl && typeof bootstrap !== 'undefined') {
+    const lightboxModal = new bootstrap.Modal(lightboxEl);
+    const imgEl = document.getElementById('lightboxImg');
+    const capEl = document.getElementById('lightboxCaption');
+    const prevBtn = document.getElementById('lightboxPrev');
+    const nextBtn = document.getElementById('lightboxNext');
+    let activeIdx = 0;
+
+    const showLightbox = (idx) => {
+      activeIdx = (idx + galleryItems.length) % galleryItems.length;
+      const item = galleryItems[activeIdx];
+      if (imgEl) imgEl.src = item.dataset.src;
+      if (imgEl) imgEl.alt = item.dataset.caption || '';
+      if (capEl) capEl.textContent = `${item.dataset.caption || ''} (${activeIdx + 1}/${galleryItems.length})`;
+    };
+
+    galleryItems.forEach((item, idx) => {
+      item.addEventListener('click', () => {
+        showLightbox(idx);
+        lightboxModal.show();
+      });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', () => showLightbox(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => showLightbox(activeIdx + 1));
+  }
+
   // Newsletter preview feedback
   const newsletterForm = document.getElementById('newsletterForm');
   if (newsletterForm) {

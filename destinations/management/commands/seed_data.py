@@ -8,6 +8,7 @@ from destinations.models import (
 )
 from heritage.models import HeritageArticle
 from resources.models import VisitorResource
+from reviews.models import DestinationReview
 
 
 class Command(BaseCommand):
@@ -964,8 +965,23 @@ class Command(BaseCommand):
                 'references': 'Wikipedia; Indian Navy Maritime Heritage Records; Maharashtra Gazetteers.',
             },
         ]
+        article_covers = {
+            'Hill & Sea Forts: Engineering of the Maratha Empire': 'destinations/covers/raigad-fort.jpg',
+            'Rock-Cut Architecture of Ajanta and Ellora': 'destinations/covers/ellora_caves.jpg',
+            'Living Festivals & Folk Traditions of Maharashtra': 'destinations/covers/kolhapur-mahalaxmi-temple.jpg',
+            'Chhatrapati Shivaji Maharaj & Rajmata Jijabai: Visionaries of Swarajya': 'destinations/covers/shivneri-fort.jpg',
+            'Warli Art, Paithani Weaving & Lavani: Living Craft Traditions': 'destinations/covers/kala-ghoda-art-precinct.jpg',
+            'Legends of Hirakani & Tanaji Malusare: Ballads of the Sahyadris': 'destinations/covers/sinhagad-fort.jpg',
+            'Preserving Maharashtra\'s Forts, Caves & Western Ghats Biodiversity': 'destinations/covers/kaas-plateau.jpg',
+            'Hemadpanthi Temples & Wada Architecture of the Deccan': 'destinations/covers/shaniwar-wada.jpg',
+            'The Maratha Navy: Guardians of the Konkan Coast': 'destinations/covers/sindhudurg-fort.jpg',
+        }
         for art in articles_data:
-            HeritageArticle.objects.get_or_create(title=art['title'], defaults=art)
+            obj, _ = HeritageArticle.objects.get_or_create(title=art['title'], defaults=art)
+            cov = article_covers.get(art['title'])
+            if cov and not obj.cover_image:
+                obj.cover_image = cov
+                obj.save(update_fields=['cover_image'])
 
         # 6. Visitor Information & Resources
         resources_data = [
@@ -992,9 +1008,40 @@ class Command(BaseCommand):
                 },
             )
 
-        # 7. Create a default demo admin if none exists (for college competition demo)
+        # 7. Create demo users (admin & explorer) if they do not exist
         if not User.objects.filter(username='admin').exists():
             User.objects.create_superuser('admin', 'admin@maharashtrahub.local', 'Admin@12345')
             self.stdout.write(self.style.WARNING('Created demo superuser: admin / Admin@12345'))
+
+        explorer_user, created_exp = User.objects.get_or_create(
+            username='explorer',
+            defaults={'email': 'explorer@maharashtrahub.local', 'first_name': 'Aarav', 'last_name': 'Deshmukh'},
+        )
+        if created_exp:
+            explorer_user.set_password('Explorer@12345')
+            explorer_user.save()
+
+        # 8. Seed sample approved reviews for flagship destinations
+        sample_reviews = [
+            ('Raigad Fort', 5, 'Unmatched Maratha Heritage', 'Take the early morning ropeway or climb from Pachad. The Rajbhavan ruins, Takmak Tok, and Jagadishwar Temple carry extraordinary history.'),
+            ('Ajanta Caves', 5, 'Timeless Frescoes & Sculptures', 'Cave 1, Cave 2, and Cave 16 are breathtaking. Use the shuttle from the visitor center and carry water.'),
+            ('Ellora Caves', 5, 'Kailasa Temple is a Marvel', 'Standing in the courtyard of Cave 16 carved top-down out of a single basalt rock is unforgettable. Plan at least half a day.'),
+            ('Kalu Waterfall', 5, 'Dramatic Monsoon Cascade', 'Visited in August from Khireshwar—the multi-tiered drops and misty valley views around Malshej Ghat are stunning. Wear good trekking shoes.'),
+            ('Shaniwar Wada', 4, 'Historic Heart of Pune', 'Impressive stone ramparts and Dilli Darwaza right in central Pune. Evening visit is great for photography.'),
+            ('Kolhapur Mahalaxmi Temple', 5, 'Intricate Hemadpanthi Architecture', 'Peaceful morning darshan and remarkable black-stone carvings throughout the courtyard.'),
+        ]
+        for dest_name, rating, title, comment in sample_reviews:
+            dest_obj = Destination.objects.filter(name=dest_name).first()
+            if dest_obj:
+                DestinationReview.objects.get_or_create(
+                    destination=dest_obj,
+                    user=explorer_user,
+                    defaults={
+                        'rating': rating,
+                        'title': title,
+                        'comment': comment,
+                        'status': 'approved',
+                    },
+                )
 
         self.stdout.write(self.style.SUCCESS('Seed data populated successfully!'))

@@ -16,8 +16,32 @@
   </div>
 </section>
 
-<section class="py-5">
+<section class="py-4">
   <div class="container">
+    <!-- Curated Weekend Circuits (One-Click Templates) -->
+    <div class="bg-white p-3 p-md-4 rounded-3 border shadow-sm mb-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-2">
+        <div>
+          <span class="small text-uppercase fw-bold text-saffron" style="letter-spacing: 0.08em;">
+            <i class="fa-solid fa-wand-magic-sparkles me-1"></i>Quick-Start Templates
+          </span>
+          <h5 class="font-editorial mb-0">Curated Maharashtra Circuits</h5>
+        </div>
+        <span class="small text-muted-editorial">Load a multi-day route in one click</span>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-2">
+        <button type="button" class="btn btn-sm btn-outline-indigo curated-circuit-btn" data-circuit="sahyadri">
+          <i class="fa-solid fa-chess-rook me-1 text-saffron"></i>Sahyadri Forts &amp; Pune (2 Days)
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-indigo curated-circuit-btn" data-circuit="marathwada">
+          <i class="fa-solid fa-mountain-sun me-1 text-saffron"></i>Ajanta–Ellora &amp; Lonar Loop (3 Days)
+        </button>
+        <button type="button" class="btn btn-sm btn-outline-indigo curated-circuit-btn" data-circuit="satara">
+          <i class="fa-solid fa-droplet me-1 text-saffron"></i>Satara Waterfalls &amp; Kaas Trail (2 Days)
+        </button>
+      </div>
+    </div>
+
     <form method="post" id="itineraryForm">
       {% csrf_token %}
       <input type="hidden" name="stops_json" id="stopsJsonInput" value="[]">

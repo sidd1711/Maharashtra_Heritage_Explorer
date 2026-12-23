@@ -1112,6 +1112,29 @@ body {
   }
 }
 
+.gallery-lightbox-item {
+  cursor: zoom-in;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-lightbox-item:hover {
+  transform: translateY(-3px);
+}
+
+@media print {
+  .navbar-heritage,
+  .footer-heritage,
+  .back-to-top-btn,
+  #scrollProgressBar,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
+
 .showcase-cta-btn {
   background: rgba(255, 255, 255, 0.90);
   backdrop-filter: blur(10px);

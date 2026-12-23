@@ -56,6 +56,9 @@
           <a href="{% url 'itineraries:planner' %}?add={{ destination.id }}" class="btn btn-saffron">
             <i class="fa-solid fa-route me-1"></i>Add to Itinerary
           </a>
+          <button type="button" id="shareDestinationBtn" class="btn btn-outline-light" data-title="{{ destination.name }}" data-url="{{ request.build_absolute_uri }}">
+            <i class="fa-solid fa-share-nodes me-1"></i>Share
+          </button>
         </div>
       </div>
     </div>
@@ -194,21 +197,24 @@
 
       <!-- TAB 2: Photos & Gallery -->
       <div class="tab-pane fade" id="tab-gallery" role="tabpanel" aria-labelledby="tab-gallery-btn">
-        <h3 class="font-editorial mb-3">Photo Gallery — {{ destination.name }}</h3>
-        <div class="row g-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h3 class="font-editorial mb-0">Photo Gallery &mdash; {{ destination.name }}</h3>
+          <span class="small text-muted-editorial"><i class="fa-solid fa-expand me-1 text-saffron"></i>Click any photo to view full screen</span>
+        </div>
+        <div class="row g-3" id="destinationGalleryGrid">
           {% if destination.cover_image %}
             <div class="col-sm-6 col-md-4">
-              <div class="card border-0 shadow-sm h-100">
+              <div class="card border-0 shadow-sm h-100 gallery-lightbox-item" role="button" data-src="{{ destination.cover_image.url }}" data-caption="{{ destination.name }} — Main View">
                 <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }} cover" class="gallery-thumb" loading="lazy">
                 <div class="card-body py-2 px-3">
-                  <small class="text-muted-editorial">{{ destination.name }} — Main View</small>
+                  <small class="text-muted-editorial">{{ destination.name }} &mdash; Main View</small>
                 </div>
               </div>
             </div>
           {% endif %}
           {% for img in gallery_images %}
             <div class="col-sm-6 col-md-4">
-              <div class="card border-0 shadow-sm h-100">
+              <div class="card border-0 shadow-sm h-100 gallery-lightbox-item" role="button" data-src="{{ img.image.url }}" data-caption="{{ img.caption|default:img.alt_text }}">
                 <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="gallery-thumb" loading="lazy">
                 <div class="card-body py-2 px-3">
                   <small class="text-muted-editorial">{{ img.caption|default:img.alt_text }}</small>
@@ -224,6 +230,27 @@
               </div>
             {% endif %}
           {% endfor %}
+        </div>
+      </div>
+
+      <!-- Fullscreen Gallery Lightbox Modal -->
+      <div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+          <div class="modal-content bg-dark text-white border-0 rounded-4 overflow-hidden">
+            <div class="modal-header border-secondary">
+              <h6 class="modal-title font-editorial text-white mb-0" id="lightboxCaption"></h6>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0 text-center position-relative bg-black">
+              <img id="lightboxImg" src="" alt="" class="img-fluid w-100" style="max-height: 75vh; object-fit: contain;">
+              <button type="button" id="lightboxPrev" class="btn btn-dark position-absolute top-50 start-0 translate-middle-y ms-2 rounded-circle opacity-75" aria-label="Previous photo">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" id="lightboxNext" class="btn btn-dark position-absolute top-50 end-0 translate-middle-y me-2 rounded-circle opacity-75" aria-label="Next photo">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
