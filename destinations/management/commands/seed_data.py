@@ -891,6 +891,78 @@ class Command(BaseCommand):
                 ),
                 'references': 'Department of Cultural Affairs, Government of Maharashtra.',
             },
+            {
+                'title': 'Chhatrapati Shivaji Maharaj & Rajmata Jijabai: Visionaries of Swarajya',
+                'topic': 'personalities',
+                'summary': 'How Rajmata Jijabai\'s mentorship at Pune and Shivneri shaped Chhatrapati Shivaji Maharaj\'s inclusive governance and administrative reforms.',
+                'content': (
+                    'Born at Shivneri Fort in 1630, Chhatrapati Shivaji Maharaj grew up under the guidance of Rajmata Jijabai and '
+                    'entrusted administrators in the Pune region. Beyond military strategy, his governance emphasized the Ashtapradhan '
+                    'council of eight ministers, fair agrarian revenue reforms, respect for local communities, and the promotion of '
+                    'Marathi and Sanskrit administrative vocabulary through the Rajavyavahara Kosha.'
+                ),
+                'references': 'Wikipedia; Maharashtra State Gazetteers; Sabhasad Bakhar.',
+            },
+            {
+                'title': 'Warli Art, Paithani Weaving & Lavani: Living Craft Traditions',
+                'topic': 'traditions',
+                'summary': 'Exploring Maharashtra\'s GI-tagged handloom heritage, tribal geometric murals, and vibrant folk performing arts.',
+                'content': (
+                    'From the white rice-paste geometric murals of the Warli community in Palghar–Thane to the shimmering handwoven '
+                    'silk-and-zari Paithani sarees of Paithan and Yeola, Maharashtra\'s craft traditions reflect centuries of community '
+                    'skill.\n\nIn performing arts, Lavani combines rhythmic dholki percussion with expressive storytelling, while Kolhapuri '
+                    'chappals and Sawantwadi wooden toys continue to sustain artisan guilds across districts.'
+                ),
+                'references': 'Geographical Indications Registry (India); Department of Cultural Affairs, Maharashtra.',
+            },
+            {
+                'title': 'Legends of Hirakani & Tanaji Malusare: Ballads of the Sahyadris',
+                'topic': 'stories',
+                'summary': 'Two enduring tales of courage from Raigad and Sinhagad forts celebrated in Marathi folklore and Powada ballads.',
+                'content': (
+                    'At Raigad Fort, the western cliff bastion named Hirakani Buruj commemorates a milkmaid who, locked inside the fort '
+                    'after sunset gates closed, climbed down the sheer precipice to return to her infant child.\n\nAt Kondhana (later '
+                    'named Sinhagad) in 1670, Subhedar Tanaji Malusare led a nocturnal ascent up the steep cliffside to recapture the '
+                    'fortress—an episode immortalized in classical Powada folk ballads.'
+                ),
+                'references': 'Maharashtra District Gazetteers (Raigad & Pune); Marathi Powada Traditions.',
+            },
+            {
+                'title': 'Preserving Maharashtra\'s Forts, Caves & Western Ghats Biodiversity',
+                'topic': 'conservation',
+                'summary': 'Why responsible tourism, ASI conservation guidelines, and community stewardship are vital for fragile heritage sites.',
+                'content': (
+                    'Maharashtra hosts UNESCO World Heritage sites such as Ajanta, Ellora, Elephanta, and the Western Ghats floral '
+                    'plateaus including Kaas. Rising visitor footfall brings risks such as littering, graffiti on historic basalt walls, '
+                    'and trampling of endemic monsoon flora.\n\nVisitors can actively protect these landmarks by carrying back all plastic '
+                    'waste, avoiding flash photography inside painted caves, staying on marked trails, and respecting local forest advisories.'
+                ),
+                'references': 'Archaeological Survey of India (ASI); UNESCO World Heritage Centre; Maharashtra Forest Department.',
+            },
+            {
+                'title': 'Hemadpanthi Temples & Wada Architecture of the Deccan',
+                'topic': 'architecture',
+                'summary': 'Dry-masonry basalt temples without mortar and courtyard-centered Maratha residential wadas.',
+                'content': (
+                    'Attributed to 13th-century Yadava minister Hemadri Pandit, Hemadpanthi temples across Maharashtra—such as '
+                    'Amruteshwar at Ratanwadi and Gondeshwar at Sinnar—were built using interlocking black basalt blocks without mortar.\n\n'
+                    'Later Maratha urban architecture evolved the Wada: multi-courtyard timber-and-stone residences featuring carved '
+                    'teak pillars, defensive entrance gates (dindi darwaza), and passive natural ventilation suited to Deccan summers.'
+                ),
+                'references': 'Wikipedia; Archaeological Survey of India; Maharashtra State Gazetteers.',
+            },
+            {
+                'title': 'The Maratha Navy: Guardians of the Konkan Coast',
+                'topic': 'maratha_history',
+                'summary': 'From Chhatrapati Shivaji Maharaj\'s coastal fleet to Kanhoji Angre\'s maritime command at Vijaydurg and Kolaba.',
+                'content': (
+                    'Recognizing the strategic importance of maritime trade and coastal defense, Chhatrapati Shivaji Maharaj established '
+                    'a dedicated naval fleet in the mid-17th century, anchored by sea forts at Sindhudurg, Vijaydurg, and Suvarnadurg.\n\n'
+                    'Under Admiral Kanhoji Angre in the early 18th century, the Maratha Navy utilized agile gurabs and galbats suited '
+                    'to shallow Konkan waters to safeguard coastal sovereignty along the western seaboard.'
+                ),
+                'references': 'Wikipedia; Indian Navy Maritime Heritage Records; Maharashtra Gazetteers.',
+            },
         ]
         for art in articles_data:
             HeritageArticle.objects.get_or_create(title=art['title'], defaults=art)
