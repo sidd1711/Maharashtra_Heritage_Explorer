@@ -1,4 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Skeleton shimmer fade-in for destination card & carousel images
+  document.querySelectorAll('.showcase-bg-wrap, .destination-carousel').forEach((wrap) => {
+    const firstImg = wrap.querySelector('img');
+    if (!firstImg || firstImg.complete) {
+      wrap.classList.add('img-ready');
+    } else {
+      firstImg.addEventListener('load', () => wrap.classList.add('img-ready'), { once: true });
+      firstImg.addEventListener('error', () => wrap.classList.add('img-ready'), { once: true });
+    }
+  });
+
   // Rich Dark Mode toggle & persistence
   const themeInputs = document.querySelectorAll('.theme-toggle-input');
   const applyTheme = (isDark) => {

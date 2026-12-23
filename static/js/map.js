@@ -28,6 +28,11 @@ document.addEventListener('DOMContentLoaded', () => {
   let userMarker = null;
 
   function loadDestinations() {
+    if (listContainer) {
+      listContainer.innerHTML = Array(3)
+        .fill('<div class="col-md-6 col-lg-4"><div class="skeleton-shimmer skeleton-card"></div></div>')
+        .join('');
+    }
     const params = new URLSearchParams();
     if (categorySelect && categorySelect.value) params.set('category', categorySelect.value);
     if (regionSelect && regionSelect.value) params.set('region', regionSelect.value);
