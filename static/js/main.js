@@ -85,8 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Live Local Weather Badge (Open-Meteo API, no API key needed)
+  // Live Local Weather & Sunrise/Sunset Badge (Open-Meteo API, no API key needed)
   const weatherBadge = document.getElementById('liveWeatherBadge');
+  const sunBadge = document.getElementById('liveSunBadge');
   if (weatherBadge && weatherBadge.dataset.lat && weatherBadge.dataset.lng) {
     const lat = weatherBadge.dataset.lat;
     const lng = weatherBadge.dataset.lng;
@@ -98,14 +99,32 @@ document.addEventListener('DOMContentLoaded', () => {
       if (code >= 95) return ['fa-cloud-bolt text-warning', 'Thunderstorm'];
       return ['fa-cloud text-light', 'Cloudy'];
     };
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&current_weather=true`)
+    const fmtTime = (isoStr) => {
+      if (!isoStr || !isoStr.includes('T')) return '';
+      const [hStr, mStr] = isoStr.split('T')[1].split(':');
+      let h = parseInt(hStr, 10);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${h}:${mStr} ${ampm}`;
+    };
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&current_weather=true&daily=sunrise,sunset&timezone=Asia%2FKolkata`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (!data || !data.current_weather) return;
-        const temp = Math.round(data.current_weather.temperature);
-        const [icon, label] = wmoLabel(data.current_weather.weathercode);
-        weatherBadge.innerHTML = `<i class="fa-solid ${icon} me-1"></i>${temp}&deg;C &middot; ${label}`;
-        weatherBadge.classList.remove('d-none');
+        if (!data) return;
+        if (data.current_weather) {
+          const temp = Math.round(data.current_weather.temperature);
+          const [icon, label] = wmoLabel(data.current_weather.weathercode);
+          weatherBadge.innerHTML = `<i class="fa-solid ${icon} me-1"></i>${temp}&deg;C &middot; ${label}`;
+          weatherBadge.classList.remove('d-none');
+        }
+        if (sunBadge && data.daily && data.daily.sunrise && data.daily.sunset) {
+          const sr = fmtTime(data.daily.sunrise[0]);
+          const ss = fmtTime(data.daily.sunset[0]);
+          if (sr && ss) {
+            sunBadge.innerHTML = `<i class="fa-regular fa-sun text-warning me-1"></i>Sunrise ${sr} &middot; Sunset ${ss}`;
+            sunBadge.classList.remove('d-none');
+          }
+        }
       })
       .catch(() => {});
   }
