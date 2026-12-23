@@ -192,6 +192,19 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'ArrowLeft') showLightbox(activeIdx - 1);
       if (e.key === 'ArrowRight') showLightbox(activeIdx + 1);
     });
+
+    // Mobile touch swipe support (left/right)
+    let touchStartX = 0;
+    lightboxOverlay.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightboxOverlay.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) showLightbox(activeIdx + 1);
+        else showLightbox(activeIdx - 1);
+      }
+    }, { passive: true });
   }
 
   // Newsletter preview feedback
