@@ -167,3 +167,25 @@ This document records all major prompts and corresponding architectural, functio
 
 **Changes Implemented:**
 - Added **Kalu Waterfall**, **Thoseghar Waterfalls**, **Randha Falls**, **Lingmala Waterfall**, **Amboli Waterfall**, **Vajrai Waterfall**, and **Sanjay Gandhi National Park** (total **30 destinations**, **13 districts**, **196 gallery photos**) with real Wikimedia Commons & Wikipedia photography and verified test coverage.
+
+---
+
+## 16. Vercel Deployment, Serverless Sessions & Mobile Responsiveness
+**Prompt Summary:**
+- *"why this error"* (Vercel `500 FUNCTION_INVOCATION_FAILED`), *"after clicking to add favourite it erdirect to login page"*, *"after favoriting the location it does not show in the profile"*, *"500 — Temporary Server Error at Ajanta caves"*, *"check all the error for mobile use"*
+
+**Changes Implemented:**
+- Added [vercel.json](vercel.json), `WhiteNoiseMiddleware`, `seed_db.sqlite3` `/tmp/db.sqlite3` bootstrap in [config/wsgi.py](config/wsgi.py), `IS_VERCEL` read-only safe logging & `.vercel.app` host/CSRF config in [config/settings.py](config/settings.py), and optimized `media/` (`16.60 MB`).
+- Enabled `signed_cookies` sessions on Vercel and persisted Favorites & submitted Reviews in signed sessions across serverless instances; added `reviews:delete_by_destination` and regression test (`18/18` passing).
+- Improved mobile responsiveness (horizontally swipeable `.heritage-tabs`, mobile dashboard sidebar `min-height: auto`, `flex-wrap` pagination).
+
+---
+
+## 17. Glassmorphism, Rich Dark Mode, Showcase Cards & Interactive Features
+**Prompt Summary:**
+- *"add setting section and init add a dark mode togglee"*, *"make our location card look like this"*, *"make website look to glassmorphism"*, *"integrate skeleton loading"*, *"make card more rectangle... strictly at 1/3"*, *"make website more responsive fast and unique"*, *"open google map locations"*, *"merge profile and setting button"*, *"add more articals at cultural hub"*, *"make all this and add more"*, *"5"* (Live Sunrise/Sunset)
+
+**Changes Implemented:**
+- Added **Rich Obsidian Heritage Dark Mode** (`[data-theme="dark"]`), `css.glass` glassmorphism (`rgba(255,255,255,0.22)`, `blur(6.5px)`, soft borders), and merged Profile + Settings into one unified navbar dropdown.
+- Redesigned destination cards as `490px` rectangular full-bleed showcase cards with bottom 1/3 linear-blend scrim and skeleton shimmer loading.
+- Added animated **Heritage Stats Strip**, **Discover by Region** pills, **Scroll Progress Bar**, **Back-to-Top** button, **Open in Google Maps & Get Directions** links, **Share** button, zero-dependency **Fullscreen Photo Lightbox** (with keyboard & mobile touch swipe), **Curated Itinerary Circuits**, **Print / Save PDF**, **9** Culture Hub articles with cover photos, **6** sample approved reviews, and **Live Weather + Sunrise/Sunset** badges via Open-Meteo API.

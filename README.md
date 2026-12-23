@@ -67,26 +67,27 @@ e:\Project\
 ## 4. Key Implemented Features
 
 1. **Editorial Landing Page & Destination Discovery (`/`, `/destinations/`)**
-   - Hero section (*"Discover the Soul of Maharashtra."*) with integrated search by keyword, region, and category.
-   - **30 Maharashtra destinations** across **9 categories** (*Historical Forts*, *Ancient Caves*, *Temples and Religious Sites*, *Museums and Monuments*, *Beaches and Coastal Attractions*, *Nature and Wildlife*, *Cultural Heritage*, *Hill Stations and Scenic Plateaus*, *Waterfalls and Lakes*), **13 districts**, and **5 regions** (*Western Maharashtra*, *Konkan*, *Marathwada*, *Vidarbha*, *Khandesh*).
-   - Interactive destination cards with **hover-activated photo carousels** and slide indicators.
+   - Hero section (*"Discover the Soul of Maharashtra."*) with integrated search by keyword, region, and category, plus an animated **Heritage Stats Strip** and **Discover by Region** quick pills.
+   - **30 Maharashtra destinations** across **9 categories**, **13 districts**, and **5 regions**.
+   - **Full-bleed rectangular showcase cards** with bottom 1/3 linear-blend overlays, **hover-activated photo carousels**, and **skeleton shimmer loading**.
 
 2. **Tabbed Heritage Explorer (`/destinations/<slug>/`)**
    - Top **Bootstrap 5 photo carousel** showcasing real-life Wikimedia Commons & Wikipedia photographs (**196 gallery photos** + 30 verified covers) and a quick-highlights strip.
-   - Organized topic tabs: **Place Information**, **Photos & Gallery**, **Visitor Information** (opening/closing timings, entry fees, accessibility, best season, travel tips, nearby attractions), **Location & Map**, and **Reviews**.
-   - **Save Favorite** toggle and **Add to Itinerary** button (pre-loads the destination into Day 1 of the planner).
+   - **Live Local Weather & Sunrise/Sunset badges** via the free **Open-Meteo API**, **Share** button (Web Share API + clipboard fallback), **Save Favorite**, and **Add to Itinerary** (`?add=<id>`).
+   - **Photos & Gallery** tab with a **Fullscreen Photo Lightbox** (keyboard `←`/`→`/`Esc` + mobile touch swipe).
+   - **Location & Map** tab with embedded Leaflet map plus direct **Open in Google Maps** & **Get Directions** buttons.
 
 3. **Interactive Tourism Map (`/map/`)**
-   - Full-page Leaflet.js map with category and region filters, synchronized Map/List view toggle, destination popups, and browser geolocation (*Discover Near Me*).
+   - Full-page Leaflet.js map with category and region filters, synchronized Map/List view toggle, direct **Google Maps** links, skeleton loading cards, and browser geolocation (*Discover Near Me*).
 
 4. **Smart Itinerary Planner (`/itineraries/planner/`)**
-   - Multi-day trip builder allowing users to add destinations, assign days, reorder stops, calculate approximate straight-line (**Haversine**) inter-stop distances, estimate entry costs, and save/edit/delete itineraries when signed in.
+   - Multi-day trip builder with **3 one-click Curated Maharashtra Circuits**, day-wise stop assignment, reordering, approximate straight-line (**Haversine**) inter-stop distances, verified entry cost estimates, **Print / Save PDF**, and authenticated save/edit/delete.
 
 5. **Culture & Heritage Hub (`/heritage/`)**
-   - Categorized editorial articles on Maratha history, rock-cut architecture, festivals, and heritage conservation with reading time and references.
+   - **9 categorized editorial articles** with cover photos across all 7 cultural topics (*Maratha History*, *Historical Personalities*, *Traditional Festivals*, *Regional Traditions*, *Local Architecture*, *Historical Stories*, *Heritage Conservation*).
 
-6. **Visitor Information & Resources (`/resources/`)**
-   - Tabbed guide covering travel guidelines, monsoon safety advisories, responsible tourism, MSRTC/rail transport, MTDC accommodation, official links, verified emergency helplines (`112`, `1800-11-1363`), and FAQs.
+6. **Glassmorphism UI, Rich Dark Mode & Unified Navbar Menu**
+   - `css.glass` frosted glassmorphism across both Light Mode (*Royal Alabaster & Burnished Copper*) and **Rich Obsidian Heritage Dark Mode** (`[data-theme="dark"]`), controlled from a single unified Account & Settings navbar dropdown with zero-flash `localStorage` persistence.
 
 7. **User Authentication & Profile (`/accounts/profile/`)**
    - User registration, login/logout, editable profile, **My Favorites** tab, saved itineraries, and review status tracking.
@@ -142,7 +143,7 @@ Open **http://127.0.0.1:8000/** in your browser.
 python manage.py test -v 2
 ```
 
-Verified **17 automated tests** covering authentication, destination discovery, favorites, Haversine distance & itinerary persistence, review moderation, map JSON API, staff-only dashboard access control, and security hardening (CSP headers, login rate limiting, open-redirect blocking, upload validation).
+Verified **18 automated tests** covering authentication, destination discovery, Vercel session-backed reviews, favorites, Haversine distance & itinerary persistence, review moderation, map JSON API, staff-only dashboard access control, and security hardening.
 
 ---
 

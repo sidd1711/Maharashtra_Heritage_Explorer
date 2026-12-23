@@ -1,6 +1,17 @@
 # Changelog
 All notable changes to **Maharashtra Heritage Explorer** will be documented in this file.
 
+## [1.3.0] - 2026-12-23
+### Added & Improved
+- Configured Vercel serverless support (`vercel.json`, `WhiteNoise`, `/tmp/db.sqlite3` via `seed_db.sqlite3`, `signed_cookies` sessions, and signed-session Favorites & Reviews persistence across serverless instances).
+- Added **Rich Obsidian Heritage Dark Mode** (`[data-theme="dark"]` + zero-flash `localStorage` persistence) and a **Glassmorphism** (`css.glass` `blur(6.5px)`) design layer across Light and Dark modes.
+- Merged Profile and Settings into a single unified navbar control dropdown.
+- Redesigned destination cards as full-bleed `490px` rectangular showcase cards with information strictly in the bottom 1/3 linear-blend scrim, soft borders, and skeleton shimmer loading.
+- Added animated **Heritage Stats Strip**, **Discover by Region** pills, top **Scroll Progress Bar**, and **Back-to-Top** floating button.
+- Added direct **Open in Google Maps** & **Get Directions** buttons on Location & Map views, **Share** button (Web Share API + clipboard fallback), zero-dependency **Fullscreen Photo Lightbox** (with keyboard arrows and mobile touch swipe), and **Live Weather + Sunrise/Sunset** badges via Open-Meteo API.
+- Added 3 one-click **Curated Maharashtra Circuits** in the Itinerary Planner, **Print / Save PDF** (`@media print`) on itinerary details, cover photos for all **9** Culture Hub articles, and **6** seeded approved reviews.
+- Verified **18/18 automated tests** passing.
+
 ## [1.2.0] - 2026-12-22
 ### Added & Hardened
 - Fixed `.heritage-card` CSS containment (`position: relative;`) so `.stretched-link` overlays no longer block search, category, or favorite buttons.

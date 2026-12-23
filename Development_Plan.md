@@ -37,8 +37,9 @@
 
 ## Phase 7: Testing & Refinement
 - [x] Write unit, integration, and security tests across apps (`accounts`, `config`, `destinations`, `itineraries`, `reviews`, `dashboard`, `tourism_map`).
-- [x] Run `python manage.py test -v 2` (17/17 tests passing) and `python manage.py check` (0 issues).
+- [x] Run `python manage.py test -v 2` (18/18 tests passing) and `python manage.py check` (0 issues).
 - [x] Implement production security hardening (CSP, HSTS, login rate limiting, upload validation, open-redirect guard, custom `403`/`404`/`500` templates).
+- [x] Deploy to Vercel with Glassmorphism UI, Dark Mode, Google Maps links, Fullscreen Lightbox, Curated Circuits, and Live Weather/Sunrise-Sunset badges.
 - [x] Verify all 16 public and authenticated/staff routes return `200 OK` and all media assets exist.
 
 ## Phase 8: Competition & GitHub Preparation
