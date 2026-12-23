@@ -376,12 +376,24 @@ h1, h2, h3, h4, .font-editorial {
   transform: translateX(-50%);
   z-index: 3;
   display: flex;
+  align-items: center;
   gap: 5px;
-  padding: 4px 8px;
+  padding: 5px 10px;
+  height: auto;
+  width: auto;
   border-radius: 999px;
   background: rgba(16, 24, 40, 0.55);
   opacity: 0;
   transition: opacity 0.25s ease;
+}
+
+.card-slide-dots.showcase-dots {
+  top: 14px;
+  right: 14px;
+  bottom: auto;
+  left: auto;
+  transform: none;
+  z-index: 4;
 }
 
 .hover-carousel-card:hover .card-slide-dots {
