@@ -85,6 +85,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Live Local Weather Badge (Open-Meteo API, no API key needed)
+  const weatherBadge = document.getElementById('liveWeatherBadge');
+  if (weatherBadge && weatherBadge.dataset.lat && weatherBadge.dataset.lng) {
+    const lat = weatherBadge.dataset.lat;
+    const lng = weatherBadge.dataset.lng;
+    const wmoLabel = (code) => {
+      if (code === 0) return ['fa-sun text-warning', 'Clear Sky'];
+      if (code <= 3) return ['fa-cloud-sun text-warning', 'Partly Cloudy'];
+      if (code <= 48) return ['fa-smog text-light', 'Foggy / Misty'];
+      if (code <= 67 || (code >= 80 && code <= 82)) return ['fa-cloud-rain text-info', 'Rainy'];
+      if (code >= 95) return ['fa-cloud-bolt text-warning', 'Thunderstorm'];
+      return ['fa-cloud text-light', 'Cloudy'];
+    };
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&current_weather=true`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || !data.current_weather) return;
+        const temp = Math.round(data.current_weather.temperature);
+        const [icon, label] = wmoLabel(data.current_weather.weathercode);
+        weatherBadge.innerHTML = `<i class="fa-solid ${icon} me-1"></i>${temp}&deg;C &middot; ${label}`;
+        weatherBadge.classList.remove('d-none');
+      })
+      .catch(() => {});
+  }
+
   // Share Destination button (Web Share API with clipboard fallback)
   const shareBtn = document.getElementById('shareDestinationBtn');
   if (shareBtn) {
