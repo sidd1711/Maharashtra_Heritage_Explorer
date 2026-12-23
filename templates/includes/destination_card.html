@@ -1,12 +1,13 @@
-<div class="heritage-card hover-carousel-card">
-  <div class="heritage-card-img-wrap">
+<div class="heritage-card destination-showcase-card hover-carousel-card">
+  <!-- Full-bleed background photo & hover carousel layers -->
+  <div class="showcase-bg-wrap">
     {% if destination.cover_image %}
       <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }}" class="card-slide active">
       {% for img in destination.images.all|slice:":5" %}
         <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="card-slide">
       {% endfor %}
       {% if destination.images.all %}
-        <div class="card-slide-dots" aria-hidden="true">
+        <div class="card-slide-dots showcase-dots" aria-hidden="true">
           <span class="dot active"></span>
           {% for img in destination.images.all|slice:":5" %}
             <span class="dot"></span>
@@ -19,26 +20,27 @@
         <span class="small text-white-50">{{ destination.district.name }}</span>
       </div>
     {% endif %}
+    <div class="showcase-linear-scrim"></div>
   </div>
-  <div class="p-3 d-flex flex-column flex-grow-1">
-    <div class="d-flex justify-content-between align-items-center mb-2">
-      <span class="category-badge">
-        <i class="{{ destination.category.icon_class }}"></i>
+
+  <!-- Foreground editorial content blended over bottom gradient -->
+  <div class="showcase-content">
+    <h5 class="showcase-title font-editorial mb-2">{{ destination.name }}</h5>
+    <p class="showcase-desc mb-3">{{ destination.short_description|truncatechars:115 }}</p>
+
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <span class="showcase-pill">
+        <i class="{{ destination.category.icon_class }} text-gold"></i>
         {{ destination.category.name }}
       </span>
-      <small class="text-muted-editorial">
-        <i class="fa-solid fa-location-dot text-saffron me-1"></i>{{ destination.district.name }}
-      </small>
+      <span class="showcase-pill">
+        <i class="fa-solid fa-location-dot text-saffron"></i>
+        {{ destination.district.name }}
+      </span>
     </div>
-    <h5 class="font-editorial mb-2">
-      <a href="{{ destination.get_absolute_url }}" class="text-decoration-none text-indigo stretched-link">
-        {{ destination.name }}
-      </a>
-    </h5>
-    <p class="small text-muted-editorial mb-3 flex-grow-1">{{ destination.short_description|truncatechars:115 }}</p>
-    <div class="d-flex justify-content-between align-items-center pt-2 border-top small">
-      <span class="text-muted-editorial">{{ destination.district.region.name }}</span>
-      <span class="text-saffron fw-semibold">Explore <i class="fa-solid fa-arrow-right ms-1"></i></span>
-    </div>
+
+    <a href="{{ destination.get_absolute_url }}" class="btn showcase-cta-btn stretched-link">
+      Explore Heritage
+    </a>
   </div>
 </div>
