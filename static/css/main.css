@@ -105,19 +105,76 @@ h1, h2, h3, h4, .font-editorial {
 
 /* Navbar */
 .navbar-heritage {
+  position: sticky;
   background-color: rgba(24, 36, 58, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(198, 161, 91, 0.38);
   box-shadow: 0 4px 20px rgba(10, 16, 28, 0.14);
   padding: 0.8rem 0;
+  transition: padding 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.navbar-heritage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(280px circle at var(--nav-mx, 50%) 50%, rgba(212, 175, 106, 0.14), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.navbar-heritage:hover::before {
+  opacity: 1;
+}
+
+.navbar-heritage.is-scrolled {
+  padding: 0.52rem 0;
+  background-color: rgba(16, 24, 40, 0.90) !important;
+  border-bottom-color: rgba(212, 175, 106, 0.52);
+  box-shadow: 0 12px 34px rgba(8, 12, 22, 0.28);
 }
 
 .navbar-heritage .navbar-brand {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.18rem, 1.5vw, 1.44rem);
   font-weight: 700;
   color: var(--color-white);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-heritage .navbar-brand i {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
+}
+
+.navbar-heritage .navbar-brand span {
+  background: linear-gradient(100deg, #FFFFFF 0%, #FFFFFF 35%, #F4D696 50%, #FFFFFF 65%, #FFFFFF 100%);
+  background-size: 240% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-heritage .navbar-brand:hover {
+  transform: translateY(-1px);
+}
+
+.navbar-heritage .navbar-brand:active {
+  transform: scale(0.98);
+}
+
+.navbar-heritage .navbar-brand:hover i {
+  transform: translateY(-2px) scale(1.14) rotate(-5deg);
+  filter: drop-shadow(0 0 8px rgba(212, 175, 106, 0.75));
+}
+
+.navbar-heritage .navbar-brand:hover span {
+  background-position: 0% 0;
 }
 
 .navbar-heritage .nav-link {

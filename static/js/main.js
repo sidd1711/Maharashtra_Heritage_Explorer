@@ -1,9 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // Scroll Progress Bar & Back-to-Top button
+  // Scroll Progress Bar, Back-to-Top & Interactive Navbar
   const progressBar = document.getElementById('scrollProgressBar');
   const backToTopBtn = document.getElementById('backToTopBtn');
-  if (progressBar || backToTopBtn) {
-    window.addEventListener('scroll', () => {
+  const navbarEl = document.querySelector('.navbar-heritage');
+  if (progressBar || backToTopBtn || navbarEl) {
+    const updateScrollUI = () => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
       const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
       if (progressBar && docHeight > 0) {
@@ -12,6 +13,17 @@ document.addEventListener('DOMContentLoaded', () => {
       if (backToTopBtn) {
         backToTopBtn.classList.toggle('visible', scrollTop > 320);
       }
+      if (navbarEl) {
+        navbarEl.classList.toggle('is-scrolled', scrollTop > 28);
+      }
+    };
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+  }
+  if (navbarEl) {
+    navbarEl.addEventListener('mousemove', (e) => {
+      const rect = navbarEl.getBoundingClientRect();
+      navbarEl.style.setProperty('--nav-mx', `${(e.clientX - rect.left).toFixed(1)}px`);
     }, { passive: true });
   }
   if (backToTopBtn) {
