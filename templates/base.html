@@ -32,10 +32,9 @@
 </head>
 <body>
   <div id="scrollProgressBar" aria-hidden="true"></div>
-  <a href="#main-content" class="skip-to-content">Skip to main content</a>
   {% include 'includes/navbar.html' %}
 
-  <main id="main-content" tabindex="-1">
+  <main>
     {% include 'includes/messages.html' %}
     {% block content %}{% endblock %}
   </main>
