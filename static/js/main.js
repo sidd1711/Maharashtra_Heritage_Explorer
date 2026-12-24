@@ -294,4 +294,121 @@ document.addEventListener('DOMContentLoaded', () => {
       showSlide(0);
     });
   });
+
+  // Staggered scroll reveal for card grids (respects reduced motion)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const autoRevealTargets = document.querySelectorAll('.row .heritage-card:not(.reveal-on-scroll), .row .card.border-0:not(.reveal-on-scroll)');
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && autoRevealTargets.length) {
+    const gridObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('revealed');
+        gridObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+    autoRevealTargets.forEach((el, idx) => {
+      el.style.setProperty('--reveal-delay', `${(idx % 3) * 70}ms`);
+      el.classList.add('mhe-auto-reveal');
+      gridObs.observe(el);
+    });
+  }
+
+  // Interactive Glass Spotlight & subtle 3D Tilt on fine-pointer devices
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+  if (isFinePointer && !prefersReducedMotion) {
+    document.querySelectorAll('.heritage-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+        const rx = ((y / rect.height) - 0.5) * -4.5;
+        const ry = ((x / rect.width) - 0.5) * 4.5;
+        card.style.transform = `perspective(950px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // Tactile heart pop on Favorite toggle submit
+  document.querySelectorAll('form[action*="/favorite/"] button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const icon = btn.querySelector('.fa-heart');
+      if (icon) {
+        icon.classList.remove('heart-pop');
+        void icon.offsetWidth;
+        icon.classList.add('heart-pop');
+      }
+    });
+  });
+
+  // Interactive Animated Cursor Glow (desktop fine-pointer, respects reduced motion)
+  if (isFinePointer && !prefersReducedMotion) {
+    const glow = document.createElement('div');
+    glow.id = 'mheCursorGlow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+
+    let targetX = -500;
+    let targetY = -500;
+    let currentX = -500;
+    let currentY = -500;
+    let rafId = null;
+    let lastSparkleTime = 0;
+    let lastSparkleX = -500;
+    let lastSparkleY = -500;
+
+    const spawnSparkle = (x, y) => {
+      const sp = document.createElement('span');
+      sp.className = 'mhe-sparkle';
+      const size = 5 + Math.random() * 5;
+      sp.style.width = `${size.toFixed(1)}px`;
+      sp.style.height = `${size.toFixed(1)}px`;
+      sp.style.left = `${(x + (Math.random() - 0.5) * 26).toFixed(1)}px`;
+      sp.style.top = `${(y + (Math.random() - 0.5) * 26).toFixed(1)}px`;
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 560);
+    };
+
+    const animateGlow = () => {
+      currentX += (targetX - currentX) * 0.22;
+      currentY += (targetY - currentY) * 0.22;
+      glow.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+      if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
+        rafId = requestAnimationFrame(animateGlow);
+      } else {
+        rafId = null;
+      }
+    };
+
+    document.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      if (!glow.classList.contains('is-visible')) {
+        currentX = targetX;
+        currentY = targetY;
+        glow.classList.add('is-visible');
+      }
+      const interactive = e.target && e.target.closest('a, button, .btn, .heritage-card, .region-pill, input, select');
+      glow.classList.toggle('is-active', Boolean(interactive));
+      if (!rafId) rafId = requestAnimationFrame(animateGlow);
+
+      const now = performance.now();
+      const dist = Math.hypot(targetX - lastSparkleX, targetY - lastSparkleY);
+      if (now - lastSparkleTime > 55 && dist > 12) {
+        lastSparkleTime = now;
+        lastSparkleX = targetX;
+        lastSparkleY = targetY;
+        spawnSparkle(targetX, targetY);
+      }
+    }, { passive: true });
+
+    document.addEventListener('mousedown', () => glow.classList.add('is-pressed'));
+    document.addEventListener('mouseup', () => glow.classList.remove('is-pressed'));
+    document.addEventListener('mouseleave', () => glow.classList.remove('is-visible'));
+  }
 });
