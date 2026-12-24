@@ -139,9 +139,7 @@ h1, h2, h3, h4, .font-editorial {
   min-height: 76vh;
   display: flex;
   align-items: center;
-  background-color: var(--color-indigo);
-  background-size: cover;
-  background-position: center;
+  background-color: transparent;
   color: var(--color-white);
   padding: 5rem 0;
 }
@@ -151,8 +149,16 @@ h1, h2, h3, h4, .font-editorial {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(24, 36, 58, 0.62) 0%,
-    rgba(24, 36, 58, 0.78) 100%
+    rgba(18, 28, 45, 0.42) 0%,
+    rgba(18, 28, 45, 0.56) 100%
+  );
+}
+
+[data-theme="dark"] .hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 11, 20, 0.25) 0%,
+    rgba(7, 11, 20, 0.40) 100%
   );
 }
 
