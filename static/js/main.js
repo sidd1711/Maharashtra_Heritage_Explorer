@@ -126,7 +126,11 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        weatherBadge.setAttribute('aria-busy', 'false');
+        if (sunBadge) sunBadge.setAttribute('aria-busy', 'false');
+      });
   }
 
   // Share Destination button (Web Share API with reliable clipboard fallback)
@@ -177,8 +181,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextBtn = document.getElementById('lightboxNext');
     const closeBtn = document.getElementById('lightboxClose');
     let activeIdx = 0;
+    let lastFocusedEl = null;
 
     const showLightbox = (idx) => {
+      if (lightboxOverlay.classList.contains('d-none')) {
+        lastFocusedEl = document.activeElement;
+      }
       activeIdx = (idx + galleryItems.length) % galleryItems.length;
       const item = galleryItems[activeIdx];
       if (imgEl) {
@@ -188,15 +196,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (capEl) capEl.textContent = `${item.dataset.caption || ''} (${activeIdx + 1} / ${galleryItems.length})`;
       lightboxOverlay.classList.remove('d-none');
       document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
     };
 
     const closeLightbox = () => {
       lightboxOverlay.classList.add('d-none');
       document.body.style.overflow = '';
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
     };
 
     galleryItems.forEach((item, idx) => {
       item.addEventListener('click', () => showLightbox(idx));
+      item.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showLightbox(idx);
+        }
+      });
     });
 
     if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); showLightbox(activeIdx - 1); });

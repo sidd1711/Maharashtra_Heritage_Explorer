@@ -32,15 +32,16 @@
 </head>
 <body>
   <div id="scrollProgressBar" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
   {% include 'includes/navbar.html' %}
 
-  <main>
+  <main id="main-content" tabindex="-1">
     {% include 'includes/messages.html' %}
     {% block content %}{% endblock %}
   </main>
 
   <button type="button" id="backToTopBtn" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
-    <i class="fa-solid fa-arrow-up"></i>
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
 
   {% include 'includes/footer.html' %}

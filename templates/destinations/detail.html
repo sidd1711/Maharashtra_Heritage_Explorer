@@ -34,8 +34,8 @@
             &nbsp;&middot;&nbsp;
             <i class="fa-solid fa-star text-warning me-1"></i>{{ avg_rating|floatformat:1 }} ({{ review_count }} review{{ review_count|pluralize }})
           {% endif %}
-          <span id="liveWeatherBadge" class="badge rounded-pill ms-md-2 mt-2 mt-md-0 d-none" style="background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22);" data-lat="{{ destination.latitude }}" data-lng="{{ destination.longitude }}"></span>
-          <span id="liveSunBadge" class="badge rounded-pill ms-1 mt-2 mt-md-0 d-none" style="background: rgba(217,119,50,0.22); border: 1px solid rgba(212,175,106,0.35);"></span>
+          <span id="liveWeatherBadge" class="badge rounded-pill ms-md-2 mt-2 mt-md-0 d-none" aria-live="polite" aria-busy="true" style="background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22);" data-lat="{{ destination.latitude }}" data-lng="{{ destination.longitude }}"></span>
+          <span id="liveSunBadge" class="badge rounded-pill ms-1 mt-2 mt-md-0 d-none" aria-live="polite" aria-busy="true" style="background: rgba(217,119,50,0.22); border: 1px solid rgba(212,175,106,0.35);"></span>
         </p>
         <p class="lead text-white mb-0">{{ destination.short_description }}</p>
       </div>
@@ -206,8 +206,8 @@
         <div class="row g-3" id="destinationGalleryGrid">
           {% if destination.cover_image %}
             <div class="col-sm-6 col-md-4">
-              <div class="card border-0 shadow-sm h-100 gallery-lightbox-item" role="button" data-src="{{ destination.cover_image.url }}" data-caption="{{ destination.name }} — Main View">
-                <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }} cover" class="gallery-thumb" loading="lazy">
+              <div class="card border-0 shadow-sm h-100 gallery-lightbox-item" role="button" tabindex="0" aria-label="View {{ destination.name }} main photo in fullscreen" data-src="{{ destination.cover_image.url }}" data-caption="{{ destination.name }} — Main View">
+                <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }} cover" class="gallery-thumb" loading="lazy" decoding="async">
                 <div class="card-body py-2 px-3">
                   <small class="text-muted-editorial">{{ destination.name }} &mdash; Main View</small>
                 </div>
@@ -216,8 +216,8 @@
           {% endif %}
           {% for img in gallery_images %}
             <div class="col-sm-6 col-md-4">
-              <div class="card border-0 shadow-sm h-100 gallery-lightbox-item" role="button" data-src="{{ img.image.url }}" data-caption="{{ img.caption|default:img.alt_text }}">
-                <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="gallery-thumb" loading="lazy">
+              <div class="card border-0 shadow-sm h-100 gallery-lightbox-item" role="button" tabindex="0" aria-label="View {{ img.caption|default:img.alt_text }} in fullscreen" data-src="{{ img.image.url }}" data-caption="{{ img.caption|default:img.alt_text }}">
+                <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="gallery-thumb" loading="lazy" decoding="async">
                 <div class="card-body py-2 px-3">
                   <small class="text-muted-editorial">{{ img.caption|default:img.alt_text }}</small>
                 </div>

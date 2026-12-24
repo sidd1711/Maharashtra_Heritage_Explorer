@@ -2,9 +2,9 @@
   <!-- Full-bleed background photo & hover carousel layers -->
   <div class="showcase-bg-wrap">
     {% if destination.cover_image %}
-      <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }}" class="card-slide active" decoding="async">
+      <img src="{{ destination.cover_image.url }}" alt="{{ destination.name }}" class="card-slide active" loading="lazy" decoding="async">
       {% for img in destination.images.all|slice:":5" %}
-        <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="card-slide" decoding="async">
+        <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:destination.name }}" class="card-slide" loading="lazy" decoding="async">
       {% endfor %}
       {% if destination.images.all %}
         <div class="card-slide-dots showcase-dots" aria-hidden="true">
@@ -30,11 +30,11 @@
 
     <div class="d-flex flex-wrap gap-2 mb-3">
       <span class="showcase-pill">
-        <i class="{{ destination.category.icon_class }} text-gold"></i>
+        <i class="{{ destination.category.icon_class }} text-gold" aria-hidden="true"></i>
         {{ destination.category.name }}
       </span>
       <span class="showcase-pill">
-        <i class="fa-solid fa-location-dot text-saffron"></i>
+        <i class="fa-solid fa-location-dot text-saffron" aria-hidden="true"></i>
         {{ destination.district.name }}
       </span>
     </div>

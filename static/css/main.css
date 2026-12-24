@@ -19,8 +19,44 @@
   --radius-lg: 16px;
 }
 
+html {
+  scroll-padding-top: 84px;
+}
+
 html, body {
   overflow-x: hidden;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100000;
+  padding: 10px 18px;
+  background: var(--color-saffron);
+  color: var(--color-white);
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: top 0.15s ease;
+}
+
+.skip-to-content:focus {
+  top: 12px;
+  color: var(--color-white);
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
+  outline: 2px solid var(--color-saffron) !important;
+  outline-offset: 2px !important;
 }
 
 body {
@@ -1105,10 +1141,22 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   .reveal-on-scroll {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .heritage-card,
+  .gallery-lightbox-item,
+  .btn,
+  .card-slide,
+  .skeleton-box {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
   }
 }
 
@@ -1147,8 +1195,45 @@ body {
   backdrop-filter: blur(8px);
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 [data-theme="dark"] .form-control,
 [data-theme="dark"] .form-select {
   background-color: rgba(27, 38, 59, 0.72);
   backdrop-filter: blur(8px);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .form-control,
+  .form-select {
+    background-color: #FFFFFF;
+  }
+  [data-theme="dark"] .form-control,
+  [data-theme="dark"] .form-select {
+    background-color: #1B263B;
+  }
+  .showcase-cta-btn {
+    background: #FFFFFF;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-link,
+  .dropdown-item {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .back-to-top-btn {
+    width: 44px;
+    height: 44px;
+  }
 }
